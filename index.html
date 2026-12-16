@@ -375,6 +375,16 @@ body{background:var(--bg)}
 .lp-foot{display:grid;gap:.4rem;justify-items:center;text-align:center;padding:3rem 1rem 5rem;color:var(--muted)}.lp-foot img{border-radius:50%}.lp-foot .small{font-size:.8rem}
 .lp-wa{position:fixed;right:1rem;bottom:1rem;width:56px;height:56px;border-radius:50%;background:#0B1117;display:grid;place-items:center;box-shadow:0 10px 28px rgba(0,0,0,.28);z-index:40;transition:transform .25s}.lp-wa:hover{transform:scale(1.07)}
 @media(prefers-reduced-motion:reduce){.lp-strip-t{animation:none}}
+
+.lp-bg{background:none!important;filter:none!important;inset:0!important}.lp-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(3px) saturate(1.05);transform:scale(1.06)}.lp-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(243,248,251,.86),rgba(243,248,251,.8) 55%,rgba(243,248,251,.95))}
+.lp-tile .tv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.lp-reel{display:grid;grid-auto-flow:column;grid-auto-columns:min(66vw,250px);gap:.9rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.4rem 1.2rem 1rem;scrollbar-width:none}.lp-reel::-webkit-scrollbar{display:none}
+@media(min-width:1100px){.lp-reel{grid-auto-columns:calc((100% - 5*.9rem)/6);padding-left:max(1.2rem,calc((100vw - 1040px)/2));padding-right:1.2rem;overflow:visible}}
+.rc{position:relative;margin:0;border-radius:24px;overflow:hidden;aspect-ratio:9/16;background:#cfd9e0;scroll-snap-align:start;isolation:isolate;box-shadow:0 14px 34px rgba(11,60,90,.14)}.rc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}.rc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.72));z-index:0}
+.rc figcaption{position:absolute;left:0;right:0;bottom:0;z-index:1;display:grid;gap:.15rem;padding:1rem;color:#fff}.rc figcaption b{font:400 1.35rem/1.05 var(--fh);text-transform:uppercase;letter-spacing:.02em}.rc figcaption span{font-size:.78rem;opacity:.9}
+.lp-band{position:relative;overflow:hidden;isolation:isolate;padding:5rem 0;text-align:center}.lp-bandbg{position:absolute;inset:0;z-index:-1}.lp-bandbg video{width:100%;height:100%;object-fit:cover}.lp-bandbg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,24,36,.74),rgba(6,24,36,.82))}
+.lp-bandin{display:grid;gap:1.6rem;justify-items:center}.lp-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;width:100%;max-width:560px}.lp-nums div{display:grid;gap:.2rem}.lp-nums b{font:400 clamp(2.6rem,10vw,4rem)/1 var(--fh);color:#fff}.lp-nums span{font:600 .68rem var(--f);letter-spacing:.14em;text-transform:uppercase;color:#BFE4F5}
+.lp-btn.light{background:#fff;color:#0B1117;border-color:#fff}.lp-btn.light:hover{background:var(--brand);border-color:var(--brand);color:#04121A}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -390,7 +400,7 @@ body{background:var(--bg)}
 <div class="view" id="v-cliente">
   <header class="lp-top">
     <div class="lp-strip" aria-label="Aviso"><div class="lp-strip-t"><span>Tu primera clase te espera</span><a href="#reserva" data-go>Reservar</a><span>Reserva desde tu celular, sin escribir mensajes</span><a href="#reserva" data-go>Reservar</a><span>Tu primera clase te espera</span><a href="#reserva" data-go>Reservar</a><span>Reserva desde tu celular, sin escribir mensajes</span><a href="#reserva" data-go>Reservar</a></div></div>
-    <div class="lp-hero"><div class="lp-bg" aria-hidden="true"></div><div class="lp-hc">
+    <div class="lp-hero"><div class="lp-bg" aria-hidden="true"><video class="lv" src="img/clip2.mp4" poster="img/clip2.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video></div><div class="lp-hc">
       <p class="lp-over rv">Centro de acondicionamiento físico · Izamba, Ambato</p>
       <img class="lp-logo rv" style="--d:.05s" src="img/logo.jpg" alt="Street FIT" width="96" height="96">
       <h1 class="lp-h rv" style="--d:.1s">STREET <em>FIT</em></h1>
@@ -401,9 +411,9 @@ body{background:var(--bg)}
   </header>
 
   <section class="lp-tiles"><div class="lp-wrap">
-    <a class="lp-tile rv" href="#reserva" data-go style="background-image:url(img/real2.jpg)"><span class="arr"><svg class="ic"><use href="#i-arw"/></svg></span><b>Horarios y reservas</b><small>Ver cupos y reservar</small></a>
-    <a class="lp-tile rv" style="--d:.08s;background-image:url(img/real4.jpg)" href="#comunidad" data-go><span class="arr"><svg class="ic"><use href="#i-arw"/></svg></span><b>Comunidad</b><small>Entrena al aire libre</small></a>
-    <a class="lp-tile rv" style="--d:.16s;background-image:url(img/real3.jpg)" href="#planes" data-go><span class="arr"><svg class="ic"><use href="#i-arw"/></svg></span><b>Planes</b><small>Precios y clases</small></a>
+    <a class="lp-tile rv" href="#reserva" data-go ><video class="lv tv" src="img/clip3.mp4" poster="img/clip3.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="arr"><svg class="ic"><use href="#i-arw"/></svg></span><b>Horarios y reservas</b><small>Ver cupos y reservar</small></a>
+    <a class="lp-tile rv" style="--d:.08s" href="#entrena" data-go><video class="lv tv" src="img/clip5.mp4" poster="img/clip5.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="arr"><svg class="ic"><use href="#i-arw"/></svg></span><b>Así se entrena</b><small>Mira nuestras clases</small></a>
+    <a class="lp-tile rv" style="--d:.16s" href="#planes" data-go><video class="lv tv" src="img/clip4.mp4" poster="img/clip4.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="arr"><svg class="ic"><use href="#i-arw"/></svg></span><b>Planes</b><small>Precios y clases</small></a>
   </div></section>
 
   <section class="lp-sec" id="reserva"><div class="lp-wrap">
@@ -419,6 +429,19 @@ body{background:var(--bg)}
     <p class="lp-p rv">Sesiones de 1 hora. Mientras más días, mejor precio por clase.</p>
     <div id="planesBox" class="rv"></div>
     <p class="lp-note">¿Dudas? Escríbenos por <a href="https://wa.me/593995760341" target="_blank" rel="noopener">WhatsApp</a>.</p>
+  </div></section>
+
+  <section class="lp-sec" id="entrena"><div class="lp-wrap">
+    <p class="lp-k rv"><i class="dot"></i> Así se entrena</p>
+    <h2 class="lp-t rv">Movimiento <em class="s">con propósito</em></h2>
+    <p class="lp-p rv">Ejercicios reales de nuestros clientes, en nuestro espacio. Fuerza, movilidad y control para todas las edades.</p>
+  </div>
+  <div class="lp-reel"><figure class="rc rv" style="--d:0.0s"><video class="lv" src="img/clip1.mp4" poster="img/clip1.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video><figcaption><b>Fuerza a una pierna</b><span>Equilibrio y control con mancuerna</span></figcaption></figure><figure class="rc rv" style="--d:0.05s"><video class="lv" src="img/clip2.mp4" poster="img/clip2.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video><figcaption><b>Movilidad con poleas</b><span>Movimiento amplio y controlado</span></figcaption></figure><figure class="rc rv" style="--d:0.1s"><video class="lv" src="img/clip3.mp4" poster="img/clip3.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video><figcaption><b>Estabilidad y core</b><span>Trabajo en una pierna con cable</span></figcaption></figure><figure class="rc rv" style="--d:0.15000000000000002s"><video class="lv" src="img/clip4.mp4" poster="img/clip4.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video><figcaption><b>Potencia con bandas</b><span>Resistencia elástica y desplazamientos</span></figcaption></figure><figure class="rc rv" style="--d:0.2s"><video class="lv" src="img/clip5.mp4" poster="img/clip5.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video><figcaption><b>Fuerza funcional</b><span>Piernas sobre cajón con banda</span></figcaption></figure><figure class="rc rv" style="--d:0.25s"><video class="lv" src="img/clip6.mp4" poster="img/clip6.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video><figcaption><b>Trineo y velocidad</b><span>Empuje, arrastre y potencia</span></figcaption></figure></div></section>
+
+  <section class="lp-band"><div class="lp-bandbg" aria-hidden="true"><video class="lv" src="img/clip6.mp4" poster="img/clip6.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video></div><div class="lp-wrap lp-bandin">
+    <h2 class="lp-t rv" style="color:#fff">Tú pones las ganas. <em class="s" style="color:#7FD3F5">Nosotros el plan.</em></h2>
+    <div class="lp-nums rv"><div><b>8</b><span>horarios al día</span></div><div><b>10</b><span>cupos por horario</span></div><div><b>1 h</b><span>por sesión</span></div></div>
+    <a class="lp-btn light" href="#reserva" data-go>Reservar mi clase</a>
   </div></section>
 
   <section class="lp-sec" id="comunidad"><div class="lp-wrap">
@@ -826,6 +849,7 @@ let dip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e
 function instalar(){if(dip){dip.prompt();dip=null;return}toast('En Android: menú ⋮ → «Instalar app». En iPhone: Compartir → «Agregar a inicio». Así queda con su ícono, como en la imagen.',6500)}
 try{if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(_){}
 /* ---- Efectos ---- */
+try{const vids=$$('video.lv'),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;if(!rm&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(en=>{const v=en.target;if(en.isIntersecting)v.play().catch(()=>{});else v.pause()}),{threshold:.25});vids.forEach(v=>io.observe(v))}}catch(_){}
 document.documentElement.classList.add('js');
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 try{const v=$('#hVid');if(v){if(reduce)v.removeAttribute('autoplay'),v.pause();else v.play().catch(()=>{})}}catch(_){}
