@@ -739,6 +739,9 @@ html[data-mode=panel] body:has(#v-panel:not([hidden])) #pSplash{display:none}
 .lp-hero::after{display:none!important}
 .lp-hero::before{-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 92%);mask-image:linear-gradient(180deg,#000 55%,transparent 92%)}
 .lp-hero{background:linear-gradient(180deg,#DDF1FA 0%,#F3F8FB 100%)!important}
+.lp-wmh{margin:0 auto .2rem!important;line-height:0;font-size:0}
+.lp-wmh::before,.lp-wmh::after{display:none!important}
+.lp-wm{display:block;width:min(88vw,540px);height:auto;margin:0 auto;filter:drop-shadow(0 14px 24px rgba(11,110,156,.22))}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -757,8 +760,7 @@ html[data-mode=panel] body:has(#v-panel:not([hidden])) #pSplash{display:none}
   <header class="lp-top">
     <div class="lp-hero"><div class="lp-bg" aria-hidden="true"></div><img class="lp-splat" src="img/splat.png" alt="" aria-hidden="true"><div class="lp-hc">
       <p class="lp-over rv">Izamba · Ambato Padel Center · Cumbayá</p>
-      <img class="lp-logo rv" style="--d:.05s" src="img/logo.jpg" alt="Street FIT" width="96" height="96">
-      <h1 class="lp-h rv" style="--d:.1s">STREET <em>FIT</em></h1>
+      <h1 class="lp-h lp-wmh rv" style="--d:.05s"><img class="lp-wm" src="img/wordmark.png" alt="Street FIT" width="1000" height="504" fetchpriority="high"></h1>
       <p class="lp-tag rv" style="--d:.2s">Entrena con <em class="s">control.</em></p>
       <div class="lp-cta rv" style="--d:.3s"><a class="lp-btn" href="#cuenta" data-acc="1">Acceder</a><a class="lp-btn ghost" href="#planes" data-go>Ver planes</a></div>
       <span class="lp-chip rv" style="--d:.4s"><i class="dot"></i><span id="hChip">Cupos en vivo</span></span>
