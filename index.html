@@ -429,6 +429,47 @@ body{background:var(--bg)}
 .lp-foot{background:linear-gradient(180deg,#F3F8FB,#DDF1FA)}.lp-brushf{width:min(60vw,260px)}
 .lp-band .lp-splat.b{width:min(60vw,340px)!important;opacity:.35}
 @media(min-width:900px){.lp-hero::before{width:90%;left:5%;top:-14%}.lp-hero::after{width:70%;right:-15%}.lp-sec::before{width:60vw;right:-8%}}
+
+/* ===== cupos en vivo + tarjetas de planes ===== */
+.lv-sec{padding:0 0 1.2rem;margin-top:-1.4rem;position:relative;z-index:3}
+.lv-card{background:#fff;border-radius:28px;padding:1.2rem;box-shadow:0 24px 60px -24px rgba(11,110,156,.45),0 0 0 1px rgba(26,163,221,.18)}
+.lv-h{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;margin-bottom:.9rem}
+.lv-h h2{font:400 clamp(1.8rem,7vw,2.6rem)/1 var(--fh);text-transform:uppercase;margin-top:.2rem}.lv-h h2 em{text-transform:none;color:var(--brand-d)}
+.lv-k{font:800 .68rem var(--f);letter-spacing:.14em;text-transform:uppercase;color:var(--brand-d);display:flex;align-items:center;gap:.45rem}
+.lv-dot{width:.6rem;height:.6rem;border-radius:50%;background:#1DB954;box-shadow:0 0 0 0 rgba(29,185,84,.6);animation:lvp 1.8s infinite}
+@keyframes lvp{70%{box-shadow:0 0 0 .5rem rgba(29,185,84,0)}100%{box-shadow:0 0 0 0 rgba(29,185,84,0)}}
+.lv-sum{text-align:right;line-height:1}.lv-sum b{display:block;font:400 2.6rem/1 var(--fh);color:var(--brand-d)}.lv-sum span{font:700 .62rem var(--f);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.lv-days{display:flex;gap:.45rem;overflow-x:auto;padding:.1rem 0 .8rem;scrollbar-width:none}.lv-days::-webkit-scrollbar{display:none}
+.lv-days button{flex:1 0 auto;min-width:3.4rem;display:grid;gap:.1rem;padding:.5rem .4rem;border-radius:16px;border:1px solid var(--line);background:#F3F8FB;font:700 .72rem var(--f);text-transform:capitalize;color:var(--muted);cursor:pointer}
+.lv-days button b{font:400 1.35rem/1 var(--fh);color:var(--text)}
+.lv-days button[aria-pressed=true]{background:var(--text);border-color:var(--text);color:#fff}.lv-days button[aria-pressed=true] b{color:#fff}
+.lv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.lv-s{position:relative;display:grid;grid-template-columns:1fr auto;grid-template-areas:"t n" "b b" "l l";align-items:baseline;gap:.15rem .5rem;text-align:left;padding:.8rem .9rem;border-radius:18px;border:1px solid var(--line);background:#F7FBFD;cursor:pointer;font-family:var(--f);transition:transform .15s,box-shadow .15s}
+.lv-s:hover{transform:translateY(-2px);box-shadow:0 10px 24px -14px rgba(11,110,156,.6)}
+.lv-t{grid-area:t;font:700 .82rem var(--f);color:var(--text)}.lv-n{grid-area:n;font:400 1.9rem/1 var(--fh);color:var(--brand-d)}.lv-l{grid-area:l;font:600 .68rem var(--f);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.lv-b{grid-area:b;display:block;height:6px;border-radius:9px;background:#DCEBF3;overflow:hidden;margin:.35rem 0 .2rem}.lv-b u{display:block;height:100%;border-radius:9px;background:var(--brand)}
+.lv-s.low .lv-n{color:#D97706}.lv-s.low .lv-b u{background:#F59E0B}
+.lv-s.full .lv-n{color:#DC2626;font-size:1.3rem}.lv-s.full .lv-b u{background:#EF4444}.lv-s.full{background:#FEF2F2;border-color:#FBD5D5}
+.lv-s.off{opacity:.5;cursor:default}.lv-s.off .lv-b u{background:#9FB3BF}
+.lv-foot{margin-top:.9rem;font-size:.74rem;color:var(--muted);text-align:center}
+@media(min-width:800px){.lv-card{padding:1.8rem 2rem}.lv-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.lv-sec{margin-top:-2.4rem}}
+/* planes */
+.plg{display:grid;gap:1rem}@media(min-width:800px){.plg{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}}
+.plc{position:relative;gap:.2rem;padding:1.5rem 1.4rem 1.4rem;border-radius:28px;border:1px solid rgba(26,163,221,.22);background:linear-gradient(180deg,#fff 0%,#F4FAFD 100%);box-shadow:0 18px 40px -26px rgba(11,110,156,.55);overflow:hidden}
+.plc::after{content:"";position:absolute;right:-30%;top:-18%;width:75%;aspect-ratio:900/435;background:url(img/brush1.png) center/100% 100% no-repeat;opacity:.13;transform:rotate(-12deg);pointer-events:none}
+.plc>*{position:relative;z-index:1}
+.plc h3{font:700 .8rem var(--f);letter-spacing:.14em;text-transform:uppercase;color:var(--brand-d)}
+.plc .pr{font:400 3.6rem/1 var(--fh);margin:.2rem 0 .5rem}.plc .pr small{font:600 .9rem var(--f);margin-left:.2rem}
+.plc .pl{list-style:none;margin:.4rem 0 .6rem;padding:.8rem 0;border-top:1px dashed rgba(11,110,156,.25);display:grid;gap:.55rem}
+.plc .pl li{display:flex;align-items:center;gap:.55rem;font-size:.9rem;color:var(--text)}
+.plc .pl .ic{flex:none;width:1.15rem;height:1.15rem;padding:.22rem;border-radius:50%;background:var(--brand);color:#fff;stroke:#fff}
+.plc .pe{font:400 1.5rem/1 var(--fh);color:var(--brand-d);margin-bottom:.8rem}.plc .pe small{font:600 .78rem var(--f);color:var(--muted)}
+.plc.top{background:linear-gradient(160deg,#1AA3DD 0%,#0B6E9C 100%);border:0;color:#fff;box-shadow:0 26px 50px -22px rgba(11,110,156,.9)}
+.plc.top::after{background-image:url(img/brush1-w.png);opacity:.22}
+.plc.top h3,.plc.top .pe,.plc.top .pe small,.plc.top .pr small,.plc.top .pl li{color:#fff}
+.plc.top .pl{border-top-color:rgba(255,255,255,.35)}.plc.top .pl .ic{background:#fff;color:var(--brand-d);stroke:var(--brand-d)}
+.plc.top .lp-btn{background:#fff;color:#04121A}
+.plc.top .badge{background:#04121A;color:#fff;padding:.25rem .8rem;margin-bottom:.4rem}.plc.top .badge::before{display:none}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -452,6 +493,13 @@ body{background:var(--bg)}
       <span class="lp-chip rv" style="--d:.4s"><i class="dot"></i><span id="hChip">Cupos en vivo</span></span>
     </div></div>
   </header>
+
+  <section class="lv-sec" id="cupos"><div class="lp-wrap">
+    <div class="lv-card rv"><div class="lv-h"><div><p class="lv-k"><i class="lv-dot"></i> En vivo · Izamba</p><h2>Cupos <em class="s">disponibles</em></h2></div><div class="lv-sum" id="lvSum"></div></div>
+    <div class="lv-days" id="lvDays" role="group" aria-label="Día"></div>
+    <div class="lv-grid" id="lvGrid"></div>
+    <p class="lv-foot">Se actualiza al instante · 10 cupos por horario · Toca un horario para reservar</p></div>
+  </div></section>
 
   <section class="lp-tiles"><div class="lp-wrap">
     <a class="lp-tile rv" href="#reserva" data-go ><img class="tv" src="img/clip3.jpg" alt="" loading="lazy"><span class="arr"><svg class="ic"><use href="#i-arw"/></svg></span><b>Horarios y reservas</b><small>Ver cupos y reservar</small></a>
@@ -696,8 +744,15 @@ function openFicha(id){const c=C(id),own=role==='dueno',d=diasA(c),hs=S.reservas
   try{$('#dFicha').showModal()}catch(_){}track('ficha_abrir')}
 function renderHero(){const f=DIAS[0],tot=SLOTS.reduce((a,_,s)=>a+(abierto(s)?lista(f,s).length:0),0),cap=Math.max(1,totCap()),libres=cap-tot,e=$('#hChip');if(e)e.textContent='Hoy quedan '+libres+' cupos'}
 let planTab='Personalizadas';
+let lvDay=0;
+function renderLive(){const g=$('#lvGrid');if(!g)return;const f=DIAS[lvDay]||DIAS[0];
+ $('#lvDays').innerHTML=DIAS.map((d,i)=>{const p=dparts(d);return `<button type="button" data-lvd="${i}" aria-pressed="${i===lvDay}"><span>${i===0?'Hoy':p.w}</span><b>${p.n}</b></button>`}).join('');
+ let libTot=0;
+ g.innerHTML=SLOTS.map((t,s)=>{const cap=capOf(s),on=abierto(s),n=lista(f,s).length,lib=Math.max(0,cap-n),pc=cap?Math.min(100,Math.round(n/cap*100)):100,st=!on?'off':lib===0?'full':lib<=3?'low':'ok';if(on)libTot+=lib;
+  return `<button type="button" class="lv-s ${st}" data-lvs="${s}" ${on?'':'disabled'}><span class="lv-t">${t}</span><span class="lv-n">${on?(lib===0?'Lleno':lib):'—'}</span><span class="lv-l">${on?(lib===0?'sin cupos':lib===1?'cupo':'cupos'):'cerrado'}</span><i class="lv-b"><u style="width:${on?pc:100}%"></u></i></button>`}).join('');
+ $('#lvSum').innerHTML=`<b>${libTot}</b><span>cupos libres</span>`}
 function renderPlanes(){const b=$('#planesBox');if(!b)return;const on=planesOn(),g=['Personalizadas','Uno a uno'].filter(n=>on.some(k=>PLANES[k].g===n));if(!g.includes(planTab))planTab=g[0];
-  const ks=on.filter(k=>PLANES[k].g===planTab);b.innerHTML=`<div class="plt" role="group" aria-label="Tipo de plan">${g.map(n=>`<button type="button" data-pgt="${n}" aria-pressed="${n===planTab}">${n}</button>`).join('')}</div><div class="plg">${ks.map((k,i)=>`<article class="plc ${i===ks.length-1?'top':''}">${i===ks.length-1?'<span class="badge">Más completo</span>':''}<h3>${PLANES[k].n}</h3><div class="pr">${money(PLANES[k].p)}<small> /mes</small></div><p>${PLANES[k].c} clases · ${money(PLANES[k].p/PLANES[k].c)} cada una</p><button class="lp-btn" type="button" data-pick="${k}">Elegir plan</button></article>`).join('')}</div>`}
+  const ks=on.filter(k=>PLANES[k].g===planTab);b.innerHTML=`<div class="plt" role="group" aria-label="Tipo de plan">${g.map(n=>`<button type="button" data-pgt="${n}" aria-pressed="${n===planTab}">${n}</button>`).join('')}</div><div class="plg">${ks.map((k,i)=>{const P=PLANES[k],top=i===ks.length-1,ppc=P.p/P.c;return`<article class="plc ${top?'top':''}">${top?'<span class="badge">Más completo</span>':''}<h3>${P.n}</h3><div class="pr">${money(P.p)}<small>/mes</small></div><ul class="pl"><li><svg class="ic"><use href="#i-check"/></svg><b>${P.c}</b> clases al mes</li><li><svg class="ic"><use href="#i-check"/></svg>Sesiones de 1 hora</li><li><svg class="ic"><use href="#i-check"/></svg>Reserva y cupos en vivo</li></ul><div class="pe">${money(ppc)}<small> por clase</small></div><button class="lp-btn" type="button" data-pick="${k}">Elegir plan</button></article>`}).join('')}</div>`}
 /* ---- QR ---- */
 function openQR(id,ctx){const c=C(id),ok=acceso(c);
   $('#qrBody').innerHTML=`<p class="tag">Pase QR</p><h3>${esc(c.nombre)}</h3><div class="qrbig">${qrSvg(id,210)}</div><p class="muted" style="font-size:.85rem">Código SF-${id.toUpperCase()} · ${pname(c.plan)}</p><span class="pill" data-s="${ok?'ok':c.pago==='revision'?'revision':'sin'}">${ok?'Acceso activo · '+c.clases+' clases':c.pago==='revision'?'Pago en revisión':c.pago==='ok'?'Sin clases':'Sin acceso'}</span>
@@ -818,7 +873,7 @@ function puerta(){const v=$('#gateIn').value.trim();if(!v)return;
   const m=v.match(/^sf-c(\d+)$/i);let cs;if(m){const c=C('c'+m[1]);cs=c?[c]:[]}else cs=S.clientes.filter(c=>c.nombre.toLowerCase().includes(v.toLowerCase()));
   gateMsg=cs.length?verifica(cs[0]):{ok:false,t:'No está en la lista de clientes. No se atiende.'};
   track('puerta',{ok:gateMsg.ok});renderAll()}
-function renderAll(){applyPlanes();renderPlanes();renderWho();renderPortal();renderPanel();renderHero()}
+function renderAll(){applyPlanes();renderPlanes();renderLive();renderWho();renderPortal();renderPanel();renderHero()}
 function vbar(v){const b=$('#vbar');if(!b)return;if(v==='cliente'){b.hidden=false;b.className='vbar c';b.innerHTML='<b>PANTALLA DEL CLIENTE</b> · lo que ve cada socio en su celular'}else if(v==='panel'){b.hidden=false;b.className='vbar d';b.innerHTML='<b>PANTALLA DEL DUEÑO Y STAFF</b> · desde aquí se controla el gimnasio'}else b.hidden=true}
 
 /* ---- Eventos ---- */
@@ -833,6 +888,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t
   if(d.role){role=d.role;return renderAll()}
   if(d.pt){ptab=d.pt;return renderAll()}
   if(d.pgt){planTab=d.pgt;return renderAll()}
+  if(d.lvd!==undefined){lvDay=+d.lvd;return renderLive()}
+  if(d.lvs!==undefined){dCli=DIAS[lvDay];renderAll();const e=$('#reserva');e&&e.scrollIntoView({behavior:'smooth'});return}
   if(d.pick){regPlan=d.pick;cstage=(cur&&C(cur))?'plan':'reg';renderAll();const e=$('#reserva');e&&e.scrollIntoView({behavior:'smooth'});return toast(cstage==='reg'?'Crea tu cuenta para continuar con tu plan.':'Revisa tu plan y continúa a pago.',2600)}
   if(d.sc)return goScreen(d.sc);
   if(d.cs!==undefined){if(d.cs==='reg'&&cur&&C(cur)&&C(cur).nuevo&&C(cur).pago==='pendiente')cstage='plan';else cstage=d.cs;if(d.cs==='reg'&&cstage==='reg'){}if(d.cs==='plan'||d.cs==='pago')regPlan=regPlan||'p12';if(d.cs==='app'){ctab='reservar'}compName='';return renderAll()}
