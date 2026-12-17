@@ -9,7 +9,7 @@ def build(folder, mode, title, short, name, desc, theme, bg, apptitle):
     s = src
     s = re.sub(r'(["\'(])img/', r'\1../img/', s)
     for f in ('icon-192.png', 'apple-touch-icon.png'):
-        s = s.replace('"' + f + '"', '"../' + f + '"')
+        s = s.replace('"' + f + '"', ('"' + f + '"') if mode == 'panel' else ('"../' + f + '"'))
     s = s.replace("register('sw.js')", "register('../sw.js')")
     s = s.replace('<html lang="es">', '<html lang="es" data-mode="%s">' % mode, 1)
     s = re.sub(r'<title>.*?</title>', '<title>%s</title>' % title, s, count=1)
@@ -23,8 +23,8 @@ def build(folder, mode, title, short, name, desc, theme, bg, apptitle):
     m = {"id": "/%s/" % folder, "name": name, "short_name": short, "description": desc,
          "start_url": "./", "scope": "./", "display": "standalone",
          "background_color": bg, "theme_color": theme, "lang": "es",
-         "icons": [{"src": "../icon-192.png", "sizes": "192x192", "type": "image/png"},
-                   {"src": "../icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}]}
+         "icons": [{"src": ("icon-192.png" if mode == "panel" else "../icon-192.png"), "sizes": "192x192", "type": "image/png"},
+                   {"src": ("icon-512.png" if mode == "panel" else "../icon-512.png"), "sizes": "512x512", "type": "image/png", "purpose": "any"}]}
     json.dump(m, open(os.path.join(root, folder, 'manifest.webmanifest'), 'w', encoding='utf-8'), ensure_ascii=False)
 
 build('panel', 'panel', 'Street FIT · Panel', 'SF Panel', 'Street FIT Panel', 'Panel del dueño y del equipo de Street FIT', '#0B1117', '#0B1117', 'SF Panel')

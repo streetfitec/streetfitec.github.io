@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es" data-mode="panel"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0B1117"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SF Panel"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>Street FIT · Panel</title>
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0B1117"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SF Panel"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>Street FIT · Panel</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -974,7 +974,7 @@ function renderPortal(){if(cstage!=='reg'&&!(cur&&C(cur))){cur=null;animRings=fa
     else if(c.pago==='revision')h+=`<div class="lockbox" role="status"><b>Recibimos tu pago</b><span class="muted">Apenas lo validen se activa tu acceso y puedes reservar. Mientras, mira los cupos de abajo.</span></div>`;
     else h+=`<div class="lockbox"><b>${c.pago==='ok'?'Se acabaron tus clases':'Activa tu plan para reservar'}</b><span class="muted">Elige tu plan y paga. Si pagas en efectivo en el gimnasio, recepción te carga las clases.</span><div><button class="btn-go" type="button" data-cs="plan"><span>Elegir plan y pagar</span><i>${ico('arw')}</i></button></div></div>`}
   if(ctab==='reservar')h+=tabRes(c,ok);else if(ctab==='clases')h+=tabClases(c);else if(ctab==='pagos')h+=tabPagos(c);else h+=tabPerfil(c);
-  if(!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone)h=`<button class="inst-card" type="button" data-inst><span class="ib"><img src="../icon-192.png" alt="" width="44" height="44"></span><span><b>Instala la app en tu celular</b><small>Ícono en tu pantalla de inicio, un toque y entras</small></span><i>${ico('arw')}</i></button>`+h;
+  if(!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone)h=`<button class="inst-card" type="button" data-inst><span class="ib"><img src="icon-192.png" alt="" width="44" height="44"></span><span><b>Instala la app en tu celular</b><small>Ícono en tu pantalla de inicio, un toque y entras</small></span><i>${ico('arw')}</i></button>`+h;
   $('#portal').innerHTML=h;animRings=false;flash&&setTimeout(()=>{flash=null},1500)}
 let selC=null;
 function chipSlot(f,s,ok,mia){const on=abierto(s),cap=capOf(s),n=lista(f,s).length,left=cap-n,full=on&&n>=cap,mine=mia&&mia.slot===s&&(mia.sede||'iz')===SEDE,sel=selC===s&&!mia,dis=!on||full||!ok||(mia&&!mine);
