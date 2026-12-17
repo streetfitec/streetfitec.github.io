@@ -891,7 +891,7 @@ html[data-mode=panel] body:has(#v-panel:not([hidden])) #pSplash{display:none}
   <label>Plan<select id="dcPlan"></select></label>
   <label>Forma de pago<select id="dcMet"><option>Efectivo</option><option>Transferencia</option><option>Tarjeta</option><option>Otro</option></select></label>
   <div class="row"><button class="btn btn--ghost" value="x" type="button" id="dcNo">Cancelar</button><button class="btn" type="submit">Cargar clases</button></div></form></dialog>
-<dialog class="dlg" id="dPin"><div><p class="tag">Street FIT</p><h3>Acceso del equipo</h3><p class="muted">Ingresa tu PIN.</p><label>PIN<input id="pinIn" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></label><p class="msg no" id="pinMsg" role="status" style="background:none;padding:0"></p><div class="row"><button class="btn btn--ghost" type="button" data-closeD>Cancelar</button><button class="btn" type="button" data-pin>Entrar</button></div></div></dialog>
+<dialog class="dlg" id="dPin"><div><p class="tag">Street FIT</p><h3>Acceso del equipo</h3><p class="muted">Ingresa tu PIN. Se recuerda 30 días en este celular; «Salir» lo borra.</p><label>PIN<input id="pinIn" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></label><p class="msg no" id="pinMsg" role="status" style="background:none;padding:0"></p><div class="row"><button class="btn btn--ghost" type="button" data-closeD>Cancelar</button><button class="btn" type="button" data-pin>Entrar</button></div></div></dialog>
 <dialog class="dlg wide" id="dFicha"><div id="fichaBody"></div></dialog>
 <dialog class="dlg" id="dNuevo"><form id="fNuevo"><h3>Nuevo cliente</h3><p class="muted">Para quien se inscribe en el gimnasio y paga en recepción.</p>
   <label>Nombre y apellido<input name="nombre" required placeholder="Ej.: Ana Pérez"></label><label>Celular (con el que ingresará)<input name="cel" required inputmode="tel" pattern="09[0-9]{8}" maxlength="10" placeholder="09XXXXXXXX"></label>
@@ -1295,8 +1295,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t
   if(d.login!==undefined){setCur(null);cstage='app';renderAll();return toast('Cerraste sesión.')}
   if(d.lgin!==undefined){const v=(($('#lgCel')||{}).value||'').trim(),c=S.clientes.find(x=>x.cel&&x.cel===v);if(!c){$('#lgMsg').innerHTML='<p class="msg no" role="status">No encontramos ese celular. Si eres nuevo, crea tu cuenta.</p>';return}setCur(c.id);cstage='app';ctab='reservar';track('login');renderAll();setTimeout(runIn,300);return}
   if(d.staff!==undefined){return pedirPin()}
-  if(d.pin!==undefined){const v=$('#pinIn').value.trim();if(v&&v===S.cfg.pin.dueno)role='dueno';else if(v&&v===S.cfg.pin.staff)role='entrenador';else{$('#pinMsg').textContent='PIN incorrecto.';return}try{$('#dPin').close()}catch(_){}ptab='hoy';track('staff_login',{role});return ver('panel')}
-  if(d.exit!==undefined){closeScan();role=null;$('#pMenu').hidden=true;document.body.style.overflow='';if(PMODE){$$('.view').forEach(e=>e.hidden=true);document.body.classList.remove('pin-on');scrollTo(0,0);return setTimeout(()=>pedirPin(),50)}return ver('cliente')}
+  if(d.pin!==undefined){const v=$('#pinIn').value.trim();if(v&&v===S.cfg.pin.dueno)role='dueno';else if(v&&v===S.cfg.pin.staff)role='entrenador';else{$('#pinMsg').textContent='PIN incorrecto.';return}try{$('#dPin').close()}catch(_){}ptab='hoy';if(PMODE)recPin(v);track('staff_login',{role});return ver('panel')}
+  if(d.exit!==undefined){closeScan();role=null;olvPin();$('#pMenu').hidden=true;document.body.style.overflow='';if(PMODE){$$('.view').forEach(e=>e.hidden=true);document.body.classList.remove('pin-on');scrollTo(0,0);return setTimeout(()=>pedirPin(),50)}return ver('cliente')}
   if(d.closed!==undefined){const dg=t.closest('dialog');try{dg&&dg.close()}catch(_){}return}
   if(d.fi){return openFicha(d.fi)}
   if(d.fadj){const[i,n]=d.fadj.split('|'),c=C(i);c.clases=Math.max(0,c.clases+(+n));save();track('ajuste_clases');openFicha(i);return renderAll()}
@@ -1348,8 +1348,12 @@ if(CMODE){try{const q=new URLSearchParams(location.search).get('in');if(q==='iz'
 if(CMODE){setAcc(true);try{const q=JSON.parse(localStorage.getItem('sf_pend')||'null');localStorage.removeItem('sf_pend');if(q){if(q.plan){regPlan=q.plan;cstage=(cur&&C(cur))?'plan':'reg'}if(q.day&&DIAS.includes(q.day))dCli=q.day}}catch(_){}}
 else if(location.hash==='#cuenta')location.replace('cuenta/');
 const PMODE=document.documentElement.dataset.mode==='panel';
+const PIN_DIAS=30;
+function recPin(v){try{localStorage.setItem('sf_pan',JSON.stringify({r:role,p:v,t:Date.now()+PIN_DIAS*864e5}))}catch(_){}}
+function olvPin(){try{localStorage.removeItem('sf_pan')}catch(_){}}
+function pinGuardado(){try{const g=JSON.parse(localStorage.getItem('sf_pan')||'null');if(!g||g.t<Date.now())return null;const ok=g.r==='dueno'?S.cfg.pin.dueno===g.p:g.r==='entrenador'?S.cfg.pin.staff===g.p:false;return ok?g.r:null}catch(_){return null}}
 function pedirPin(){$('#pinMsg').textContent='';$('#pinIn').value='';try{if(!$('#dPin').open)$('#dPin').showModal()}catch(_){}setTimeout(()=>$('#pinIn').focus(),50)}
-if(PMODE){$$('.view').forEach(e=>e.hidden=true);document.body.classList.add('pmode');setTimeout(pedirPin,300)}
+if(PMODE){$$('.view').forEach(e=>e.hidden=true);document.body.classList.add('pmode');{const g=pinGuardado();if(g){role=g;ptab='hoy';setTimeout(()=>ver('panel'),0)}else setTimeout(pedirPin,300)}}
 let dip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e});
 function instalar(){if(dip){dip.prompt();dip=null;return}toast('En Android: menú ⋮ → «Instalar app». En iPhone: Compartir → «Agregar a inicio». Así queda con su ícono, como en la imagen.',6500)}
 try{if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('../sw.js').catch(()=>{})}catch(_){}
