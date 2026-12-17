@@ -598,6 +598,17 @@ html[data-mode=panel] body:has(#v-panel:not([hidden])) #pSplash{display:none}
 .tdel{position:absolute;top:.5rem;right:.5rem;width:2rem;height:2rem;border-radius:50%;border:1px solid var(--line);background:#fff;color:#B91C1C;font-size:1.3rem;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
 .tdel:hover{background:#FEE2E2}
 .tc .tn{padding-right:2.2rem}
+.pt-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}
+.pt-g.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pt-i{display:grid;justify-items:center;gap:.4rem;padding:.7rem .2rem .6rem;border-radius:18px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-family:var(--f);color:var(--text);box-shadow:var(--sh)}
+.pt-i b{font:700 .72rem var(--f);letter-spacing:.01em}
+.pt-i .pm-ic{width:2.4rem;height:2.4rem}
+.pt-i[aria-selected=true]{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 12px 24px -14px rgba(11,110,156,.9)}
+.pt-i[aria-selected=true] .pm-ic{background:rgba(255,255,255,.22)}.pt-i[aria-selected=true] .pm-ic svg{stroke:#fff}
+@media(min-width:760px){.pt-g{grid-template-columns:repeat(7,minmax(0,1fr))}.pt-g.n2{grid-template-columns:repeat(2,minmax(0,9rem))}}
+#ptabs .pt-i{background:#fff;border:1.5px solid #D5E4EC;border-radius:18px;color:var(--text);padding:.7rem .2rem .6rem;min-height:0;box-shadow:0 8px 20px -16px rgba(11,110,156,.6)}
+#ptabs .pt-i[aria-selected=true]{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 12px 24px -14px rgba(11,110,156,.9)}
+#ptabs .pt-i .pm-ic{background:#E7F4FB}#ptabs .pt-i[aria-selected=true] .pm-ic{background:rgba(255,255,255,.25)}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -928,9 +939,8 @@ const PIC={menu:'<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></s
 const PT=[['hoy','Hoy'],['horarios','Horarios'],['equipo','Equipo'],['clientes','Clientes'],['pagos','Pagos'],['reportes','Reportes'],['config','Configuración']];
 const dl=d=>d<0?`<span class="dl bad">Venció hace ${-d} d</span>`:d===0?'<span class="dl bad">Vence hoy</span>':d<=7?`<span class="dl warn">En ${d} d</span>`:`<span class="dl ok">En ${d} d</span>`;
 function renderPT(){const own=role==='dueno',al=own?PT:PT.filter(p=>p[0]==='hoy'||p[0]==='clientes');if(!al.find(p=>p[0]===ptab))ptab='hoy';
-  const cur_=al.find(p=>p[0]===ptab)||al[0];
-  $('#ptabs').innerHTML=`<button type="button" class="pm-btn" data-pmenu aria-haspopup="dialog"><span class="pm-ic">${PIC.menu}</span><span class="pm-t"><small>Sección</small><b>${cur_[1]}</b></span><span class="pm-more">Menú</span></button>`;
-  $('#pMenu').innerHTML=`<div class="pm-sheet" role="dialog" aria-label="Menú del panel"><div class="pm-h"><b>Menú</b><button type="button" class="pm-x" data-pmclose aria-label="Cerrar">×</button></div><div class="pm-g">${al.map(p=>`<button type="button" class="pm-i" data-pt="${p[0]}" aria-current="${p[0]===ptab}"><span class="pm-ic">${PIC[p[0]]||''}</span><b>${p[1]}</b></button>`).join('')}</div></div>`;
+  const SH={config:'Ajustes'};
+  $('#ptabs').innerHTML=`<div class="pt-g n${al.length}" role="tablist" aria-label="Secciones del panel">${al.map(p=>`<button type="button" role="tab" class="pt-i" data-pt="${p[0]}" aria-selected="${p[0]===ptab}"><span class="pm-ic">${PIC[p[0]]||''}</span><b>${SH[p[0]]||p[1]}</b></button>`).join('')}</div>`;
   $$('.pview').forEach(e=>e.hidden=e.dataset.ptab!==ptab)}
 function renderPanel(){const own=role==='dueno',dp=dparts(dPan);{const e=$('#pSede');if(e)e.innerHTML=sedeBar('pn')}
   {const rt=$('#roleTag');if(rt)rt.textContent=role==='dueno'?'Dueño':'Staff'}
