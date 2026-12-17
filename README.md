@@ -10,3 +10,7 @@ App de reservas y control de clases de Street FIT (Izamba, Ambato).
 Los datos (clientes, reservas, pagos) se guardan **en el navegador de cada dispositivo**. Para operar con varios celulares a la vez falta conectar una base de datos (siguiente paso: Supabase con cuentas reales).
 
 Acceso del equipo: enlace «Acceso del equipo» al pie de la página. PIN inicial: dueño `0000`, staff `1111`. Cámbialos en Panel → Configuración.
+
+## App del panel (dueño y equipo)
+
+`/panel/` es una app instalable aparte (ícono "SF Panel"). Se genera desde `index.html`: ejecuta `python3 build_panel.py` antes de cada commit.
