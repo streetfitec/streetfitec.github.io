@@ -385,6 +385,25 @@ body{background:var(--bg)}
 .lp-band{position:relative;overflow:hidden;isolation:isolate;padding:5rem 0;text-align:center}.lp-bandbg{position:absolute;inset:0;z-index:-1}.lp-bandbg video{width:100%;height:100%;object-fit:cover}.lp-bandbg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,24,36,.74),rgba(6,24,36,.82))}
 .lp-bandin{display:grid;gap:1.6rem;justify-items:center}.lp-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;width:100%;max-width:560px}.lp-nums div{display:grid;gap:.2rem}.lp-nums b{font:400 clamp(2.6rem,10vw,4rem)/1 var(--fh);color:#fff}.lp-nums span{font:600 .68rem var(--f);letter-spacing:.14em;text-transform:uppercase;color:#BFE4F5}
 .lp-btn.light{background:#fff;color:#0B1117;border-color:#fff}.lp-btn.light:hover{background:var(--brand);border-color:var(--brand);color:#04121A}
+
+/* ===== identidad Street FIT: pinceladas ===== */
+.lp-bg{background:linear-gradient(180deg,rgba(243,248,251,.78),rgba(243,248,251,.9)),url(img/sitio.jpg) center/cover!important;filter:none}
+.lp-h{position:relative;isolation:isolate;display:inline-block}.lp-h em{position:relative;display:inline-block;color:#fff;padding:0 .12em;margin-left:.06em}.lp-h em::before{content:"";position:absolute;inset:-8% -16% -12% -12%;background:url(img/brush1.png) center/100% 100% no-repeat;z-index:-1}
+.lp-splat{position:absolute;width:min(34vw,220px);right:-4%;top:12%;opacity:.9;z-index:0;pointer-events:none;transform:rotate(12deg)}.lp-splat.b{right:auto;left:-3%;top:auto;bottom:-6%;opacity:.5;transform:rotate(-20deg)}
+.lp-t em{position:relative;z-index:0;white-space:nowrap}.lp-t em::after{content:"";position:absolute;left:-5%;right:-5%;bottom:.04em;height:.55em;background:url(img/brush3.png) center/100% 100% no-repeat;opacity:.3;z-index:-1}
+.lp-band .lp-t em::after{opacity:.5}
+.lp-k .dot{width:34px!important;height:14px!important;border-radius:0!important;background:url(img/brush3.png) center/100% 100% no-repeat!important;box-shadow:none!important}
+.lp-tiles .lp-wrap{display:grid;grid-auto-flow:column;grid-auto-columns:min(76vw,300px);gap:.9rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:.4rem}.lp-tiles .lp-wrap::-webkit-scrollbar{display:none}
+@media(min-width:800px){.lp-tiles .lp-wrap{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);grid-auto-columns:auto;overflow:visible}}
+.lp-tile{aspect-ratio:4/5;min-height:0;scroll-snap-align:start}.lp-tile .tv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%;z-index:-2;transition:transform .8s var(--ease)}.lp-tile:hover .tv{transform:scale(1.05)}
+.lp-tile b{position:relative;display:inline-block;width:fit-content;padding:.3rem 1.1rem .3rem .6rem;font-size:1.7rem;z-index:0}.lp-tile b::before{content:"";position:absolute;inset:-6% -4%;background:url(img/brush2.png) center/100% 100% no-repeat;z-index:-1}
+.rc{aspect-ratio:10/16}.rc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.lp-bandbg img{width:100%;height:100%;object-fit:cover}
+.lp-band .lp-wrap{position:relative;z-index:1}
+.plc .badge{position:relative;background:none;color:#fff;padding:.2rem .9rem;z-index:0}.plc .badge::before{content:"";position:absolute;inset:-30% -8%;background:url(img/brush2.png) center/100% 100% no-repeat;z-index:-1}
+.lp-brushf{width:150px;opacity:.9;margin-bottom:.4rem}
+.lp-hero{overflow:hidden}
+.lp-tiles .lp-wrap{padding-left:1.2rem;padding-right:1.2rem;scroll-padding-left:1.2rem}@media(min-width:800px){.lp-tiles .lp-wrap{padding:1.2rem 1.2rem 0}}.lp-splat{width:min(26vw,170px);top:-2%;right:-3%}.lp-splat.b{top:auto;right:auto}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -399,8 +418,7 @@ body{background:var(--bg)}
 <!-- ========== CLIENTE (LANDING + RESERVA) ========== -->
 <div class="view" id="v-cliente">
   <header class="lp-top">
-    <div class="lp-strip" aria-label="Aviso"><div class="lp-strip-t"><span>Tu primera clase te espera</span><a href="#reserva" data-go>Reservar</a><span>Reserva desde tu celular, sin escribir mensajes</span><a href="#reserva" data-go>Reservar</a><span>Tu primera clase te espera</span><a href="#reserva" data-go>Reservar</a><span>Reserva desde tu celular, sin escribir mensajes</span><a href="#reserva" data-go>Reservar</a></div></div>
-    <div class="lp-hero"><div class="lp-bg" aria-hidden="true"><video class="lv" src="img/clip2.mp4" poster="img/clip2.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video></div><div class="lp-hc">
+    <div class="lp-hero"><div class="lp-bg" aria-hidden="true"></div><img class="lp-splat" src="img/splat.png" alt="" aria-hidden="true"><div class="lp-hc">
       <p class="lp-over rv">Centro de acondicionamiento físico · Izamba, Ambato</p>
       <img class="lp-logo rv" style="--d:.05s" src="img/logo.jpg" alt="Street FIT" width="96" height="96">
       <h1 class="lp-h rv" style="--d:.1s">STREET <em>FIT</em></h1>
@@ -411,9 +429,9 @@ body{background:var(--bg)}
   </header>
 
   <section class="lp-tiles"><div class="lp-wrap">
-    <a class="lp-tile rv" href="#reserva" data-go ><video class="lv tv" src="img/clip3.mp4" poster="img/clip3.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="arr"><svg class="ic"><use href="#i-arw"/></svg></span><b>Horarios y reservas</b><small>Ver cupos y reservar</small></a>
-    <a class="lp-tile rv" style="--d:.08s" href="#entrena" data-go><video class="lv tv" src="img/clip5.mp4" poster="img/clip5.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="arr"><svg class="ic"><use href="#i-arw"/></svg></span><b>Así se entrena</b><small>Mira nuestras clases</small></a>
-    <a class="lp-tile rv" style="--d:.16s" href="#planes" data-go><video class="lv tv" src="img/clip4.mp4" poster="img/clip4.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="arr"><svg class="ic"><use href="#i-arw"/></svg></span><b>Planes</b><small>Precios y clases</small></a>
+    <a class="lp-tile rv" href="#reserva" data-go ><img class="tv" src="img/clip3.jpg" alt="" loading="lazy"><span class="arr"><svg class="ic"><use href="#i-arw"/></svg></span><b>Horarios y reservas</b><small>Ver cupos y reservar</small></a>
+    <a class="lp-tile rv" style="--d:.08s" href="#entrena" data-go><img class="tv" src="img/clip5.jpg" alt="" loading="lazy"><span class="arr"><svg class="ic"><use href="#i-arw"/></svg></span><b>Así se entrena</b><small>Mira nuestras clases</small></a>
+    <a class="lp-tile rv" style="--d:.16s" href="#planes" data-go><img class="tv" src="img/clip4.jpg" alt="" loading="lazy"><span class="arr"><svg class="ic"><use href="#i-arw"/></svg></span><b>Planes</b><small>Precios y clases</small></a>
   </div></section>
 
   <section class="lp-sec" id="reserva"><div class="lp-wrap">
@@ -436,9 +454,9 @@ body{background:var(--bg)}
     <h2 class="lp-t rv">Movimiento <em class="s">con propósito</em></h2>
     <p class="lp-p rv">Ejercicios reales de nuestros clientes, en nuestro espacio. Fuerza, movilidad y control para todas las edades.</p>
   </div>
-  <div class="lp-reel"><figure class="rc rv" style="--d:0.0s"><video class="lv" src="img/clip1.mp4" poster="img/clip1.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video><figcaption><b>Fuerza a una pierna</b><span>Equilibrio y control con mancuerna</span></figcaption></figure><figure class="rc rv" style="--d:0.05s"><video class="lv" src="img/clip2.mp4" poster="img/clip2.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video><figcaption><b>Movilidad con poleas</b><span>Movimiento amplio y controlado</span></figcaption></figure><figure class="rc rv" style="--d:0.1s"><video class="lv" src="img/clip3.mp4" poster="img/clip3.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video><figcaption><b>Estabilidad y core</b><span>Trabajo en una pierna con cable</span></figcaption></figure><figure class="rc rv" style="--d:0.15000000000000002s"><video class="lv" src="img/clip4.mp4" poster="img/clip4.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video><figcaption><b>Potencia con bandas</b><span>Resistencia elástica y desplazamientos</span></figcaption></figure><figure class="rc rv" style="--d:0.2s"><video class="lv" src="img/clip5.mp4" poster="img/clip5.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video><figcaption><b>Fuerza funcional</b><span>Piernas sobre cajón con banda</span></figcaption></figure><figure class="rc rv" style="--d:0.25s"><video class="lv" src="img/clip6.mp4" poster="img/clip6.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video><figcaption><b>Trineo y velocidad</b><span>Empuje, arrastre y potencia</span></figcaption></figure></div></section>
+  <div class="lp-reel"><figure class="rc rv" style="--d:0.0s"><video class="lv" src="img/clip1.mp4" poster="img/clip1.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video><figcaption><b>Fuerza a una pierna</b><span>Equilibrio y control con mancuerna</span></figcaption></figure><figure class="rc rv" style="--d:0.05s"><img src="img/clip2.jpg" alt="" loading="lazy"><figcaption><b>Movilidad con poleas</b><span>Movimiento amplio y controlado</span></figcaption></figure><figure class="rc rv" style="--d:0.1s"><video class="lv" src="img/clip3.mp4" poster="img/clip3.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video><figcaption><b>Estabilidad y core</b><span>Trabajo en una pierna con cable</span></figcaption></figure><figure class="rc rv" style="--d:0.15000000000000002s"><img src="img/clip4.jpg" alt="" loading="lazy"><figcaption><b>Potencia con bandas</b><span>Resistencia elástica y desplazamientos</span></figcaption></figure><figure class="rc rv" style="--d:0.2s"><video class="lv" src="img/clip5.mp4" poster="img/clip5.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video><figcaption><b>Fuerza funcional</b><span>Piernas sobre cajón con banda</span></figcaption></figure><figure class="rc rv" style="--d:0.25s"><img src="img/clip6.jpg" alt="" loading="lazy"><figcaption><b>Trineo y velocidad</b><span>Empuje, arrastre y potencia</span></figcaption></figure></div></section>
 
-  <section class="lp-band"><div class="lp-bandbg" aria-hidden="true"><video class="lv" src="img/clip6.mp4" poster="img/clip6.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video></div><div class="lp-wrap lp-bandin">
+  <section class="lp-band"><div class="lp-bandbg" aria-hidden="true"><img src="img/clip6.jpg" alt=""></div><img class="lp-splat b" src="img/splat-w.png" alt="" aria-hidden="true"><div class="lp-wrap lp-bandin">
     <h2 class="lp-t rv" style="color:#fff">Tú pones las ganas. <em class="s" style="color:#7FD3F5">Nosotros el plan.</em></h2>
     <div class="lp-nums rv"><div><b>8</b><span>horarios al día</span></div><div><b>10</b><span>cupos por horario</span></div><div><b>1 h</b><span>por sesión</span></div></div>
     <a class="lp-btn light" href="#reserva" data-go>Reservar mi clase</a>
@@ -461,7 +479,7 @@ body{background:var(--bg)}
     </div>
   </div></section>
 
-  <footer class="lp-foot"><img src="img/logo.jpg" alt="" width="56" height="56"><p>Street FIT · Izamba, Ambato</p><p class="small"><button class="lnk" type="button" data-staff>Acceso del equipo</button></p></footer>
+  <footer class="lp-foot"><img class="lp-brushf" src="img/brush2.png" alt="" aria-hidden="true"><img src="img/logo.jpg" alt="" width="56" height="56"><p>Street FIT · Izamba, Ambato</p><p class="small"><button class="lnk" type="button" data-staff>Acceso del equipo</button></p></footer>
   <a class="lp-wa" href="https://wa.me/593995760341" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" width="26" height="26" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.900 11.900 0 0 0 4.600 4c1.700.7 2.300.8 3.100.7a2.600 2.600 0 0 0 1.700-1.200 2 2 0 0 0 .1-1.200c-.1-.1-.3-.2-.5-.3z"/></svg></a>
   </div>
 
