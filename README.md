@@ -14,3 +14,5 @@ Acceso del equipo: enlace «Acceso del equipo» al pie de la página. PIN inicia
 ## App del panel (dueño y equipo)
 
 `/panel/` es una app instalable aparte (ícono "SF Panel"). Se genera desde `index.html`: ejecuta `python3 build_panel.py` antes de cada commit.
+
+La app del cliente vive en `/cuenta/` (también generada). La landing (`/`) no es instalable: así cada app tiene su propio alcance y no se abren entre sí.

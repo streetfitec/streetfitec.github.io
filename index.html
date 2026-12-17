@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Street FIT, gimnasio en Izamba, Ambato. Reserva tu clase, revisa tus clases y paga desde tu celular."><meta name="theme-color" content="#1AA3DD"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Street FIT"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>Street FIT · Reserva tu clase</title>
+<meta name="description" content="Street FIT, gimnasio en Izamba, Ambato. Reserva tu clase, revisa tus clases y paga desde tu celular."><meta name="theme-color" content="#1AA3DD"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Street FIT"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>Street FIT · Reserva tu clase</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -1024,8 +1024,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t
   if(d.pgt){planTab=d.pgt;return renderAll()}
   if(d.sede){selC=null;SEDE=d.sede;try{localStorage.setItem('sf_sede',SEDE)}catch(_){}return renderAll()}
   if(d.lvd!==undefined){lvDay=+d.lvd;return renderLive()}
-  if(d.lvs!==undefined){dCli=DIAS[lvDay];renderAll();goAcc();return}
-  if(d.pick){regPlan=d.pick;cstage=(cur&&C(cur))?'plan':'reg';renderAll();goAcc();return toast(cstage==='reg'?'Crea tu cuenta para continuar con tu plan.':'Revisa tu plan y continúa a pago.',2600)}
+  if(d.lvs!==undefined){dCli=DIAS[lvDay];try{localStorage.setItem('sf_pend',JSON.stringify({day:dCli}))}catch(_){}renderAll();goAcc();return}
+  if(d.pick){regPlan=d.pick;cstage=(cur&&C(cur))?'plan':'reg';try{localStorage.setItem('sf_pend',JSON.stringify({plan:d.pick}))}catch(_){}renderAll();goAcc();return toast(cstage==='reg'?'Crea tu cuenta para continuar con tu plan.':'Revisa tu plan y continúa a pago.',2600)}
   if(d.sc)return goScreen(d.sc);
   if(d.cs!==undefined){if(d.cs==='reg'&&cur&&C(cur)&&C(cur).nuevo&&C(cur).pago==='pendiente')cstage='plan';else cstage=d.cs;if(d.cs==='reg'&&cstage==='reg'){}if(d.cs==='plan'||d.cs==='pago')regPlan=regPlan||'p12';if(d.cs==='app'){ctab='reservar'}compName='';return renderAll()}
   if(d.ct){ctab=d.ct;return renderAll()}
@@ -1080,11 +1080,12 @@ document.addEventListener('submit',e=>{const f=e.target;if(f.id==='fReg'){e.prev
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='fComp'){compName=(t.files[0]||{}).name||'';return renderAll()}
   if(t.dataset&&t.dataset.cfg){const path=t.dataset.cfg.split('.');let o=S.cfg;for(let i=0;i<path.length-1;i++)o=o[path[i]];const k=path[path.length-1];o[k]=t.type==='number'?Math.max(0,+t.value||0):t.value;save();renderAll();toast('Guardado.',1400)}
   if(t.dataset&&t.dataset.nota){C(t.dataset.nota).nota=t.value;save();toast('Nota guardada.',1400)}});
+const CMODE=document.documentElement.dataset.mode==='cuenta';
 function setAcc(on){document.body.classList.toggle('acc',on)}
-function goAcc(){setAcc(true);try{if(location.hash!=='#cuenta')history.pushState(null,'','#cuenta')}catch(_){}renderAll();scrollTo(0,0)}
-function goHome(){setAcc(false);try{history.pushState(null,'',location.pathname)}catch(_){}scrollTo(0,0)}
-addEventListener('popstate',()=>setAcc(location.hash==='#cuenta'));addEventListener('hashchange',()=>setAcc(location.hash==='#cuenta'));
-try{if(location.hash==='#cuenta'||matchMedia('(display-mode: standalone)').matches||navigator.standalone)setAcc(true)}catch(_){}
+function goAcc(){if(!CMODE){location.href='cuenta/';return}setAcc(true);renderAll();scrollTo(0,0)}
+function goHome(){location.href=CMODE?'../':'./'}
+if(CMODE){setAcc(true);try{const q=JSON.parse(localStorage.getItem('sf_pend')||'null');localStorage.removeItem('sf_pend');if(q){if(q.plan){regPlan=q.plan;cstage=(cur&&C(cur))?'plan':'reg'}if(q.day&&DIAS.includes(q.day))dCli=q.day}}catch(_){}}
+else if(location.hash==='#cuenta')location.replace('cuenta/');
 const PMODE=document.documentElement.dataset.mode==='panel';
 function pedirPin(){$('#pinMsg').textContent='';$('#pinIn').value='';try{if(!$('#dPin').open)$('#dPin').showModal()}catch(_){}setTimeout(()=>$('#pinIn').focus(),50)}
 if(PMODE){$$('.view').forEach(e=>e.hidden=true);document.body.classList.add('pmode');setTimeout(pedirPin,300)}
