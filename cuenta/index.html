@@ -715,6 +715,13 @@ html[data-mode=panel] body:has(#v-panel:not([hidden])) #pSplash{display:none}
 #agenda .ag .s{display:none!important}
 #agenda .ag .b{min-width:0}
 #agenda .ag.done{opacity:.55;background:#F3F7FA}#agenda .ag.done[aria-pressed=true]{opacity:1}#agenda .ag .c{display:grid;justify-items:end}#agenda .ag .dn{font:700 .62rem var(--f);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.coachc{margin-top:1rem;padding:.8rem .9rem;border-radius:20px;background:#fff;border:2.5px solid #04121A;box-shadow:4px 4px 0 #1AA3DD}
+.coachc .cch{font:700 .7rem var(--f);letter-spacing:.1em;text-transform:uppercase;color:var(--brand-d);margin-bottom:.5rem}
+.coachc .cch svg{display:none}
+.cco{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.7rem;padding:.45rem 0;border-top:1px solid #E1EDF3}.cco:first-of-type{border-top:0}
+.cco .av{width:2.4rem;height:2.4rem;border-radius:50%;display:grid;place-items:center;background:var(--c,#1AA3DD);color:#fff;font:700 .85rem var(--f);border:2px solid #04121A}
+.cco b{display:block;font:400 1.15rem/1.1 var(--fh);text-transform:uppercase;letter-spacing:.02em}.cco small{font:600 .8rem var(--f);color:var(--brand-d)}
+.cco .dots{display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end;max-width:5.2rem}.cco .dots i{width:.55rem;height:.55rem;border-radius:50%;background:#CFE9F6}.cco .dots i.on{background:#04121A}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -984,6 +991,9 @@ function renderPortal(){if(cstage!=='reg'&&!(cur&&C(cur))){cur=null;animRings=fa
   if(ctab==='reservar')h+=tabRes(c,ok);else if(ctab==='clases')h+=tabClases(c);else if(ctab==='pagos')h+=tabPagos(c);else h+=tabPerfil(c);
   if(!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone)h=`<button class="inst-card" type="button" data-inst><span class="ib"><img src="../icon-192.png" alt="" width="44" height="44"></span><span><b>Instala la app en tu celular</b><small>Ícono en tu pantalla de inicio, un toque y entras</small></span><i>${ico('arw')}</i></button>`+h;
   $('#portal').innerHTML=h;animRings=false;flash&&setTimeout(()=>{flash=null},1500)}
+function coachCard(f,s){const cs=capOf(s),half=Math.ceil(cs/2),n=lista(f,s).length,A=ASG()[s]||[],g=[{id:A[0],cap:half,used:Math.min(n,half)},{id:A[1],cap:cs-half,used:Math.max(0,n-half)}];
+  const rows=[];g.forEach(x=>{const r=rows.find(y=>y.id===x.id);if(r){r.cap+=x.cap;r.used+=x.used}else rows.push({...x})});
+  return `<div class="coachc"><div class="cch"><span>Coaches · ${SLOTS[s]}</span></div>${rows.map(r=>{const left=r.cap-r.used,nm=nameT(r.id);return`<div class="cco"><span class="av" style="--c:${avc(r.id)}">${ini(nm)}</span><div><b>${esc(nm)}</b><small>${left<=0?'Sin cupos':left===1?'1 cupo libre':left+' cupos libres'}</small></div><span class="dots" aria-hidden="true">${Array.from({length:r.cap},(_,i)=>`<i class="${i<r.used?'on':''}"></i>`).join('')}</span></div>`}).join('')}</div>`}
 let selC=null;
 function chipSlot(f,s,ok,mia){const on=abierto(s),cap=capOf(s),n=lista(f,s).length,left=cap-n,full=on&&n>=cap,mine=mia&&mia.slot===s&&(mia.sede||'iz')===SEDE,sel=selC===s&&!mia,dis=!on||full||!ok||(mia&&!mine);
   const sub=!on?'Cerrado':mine?'Tu clase':full?'Completo':left<=3?(left===1?'Último cupo':left+' cupos'):left+' libres';
@@ -992,7 +1002,7 @@ function tabRes(c,ok){const mia=delDia(cur,dCli);const fd=dparts(dCli);
   let h=sedeBar('in')+`<div class="cal2" role="group" aria-label="Día">${DIAS.map((f,i)=>{const p=dparts(f);return`<button type="button" data-cd="${f}" aria-pressed="${f===dCli}"><span>${i===0?'Hoy':p.w}</span><b>${p.n}</b></button>`}).join('')}</div>`;
   if(mia){h+=`<div class="mytk"><span class="ck">${ico('check')}</span><div><small>Tu clase ese día</small><b>${slL(mia)}</b></div><button class="btn btn--ghost btn--sm" data-cancel="${mia.id}" type="button">Cancelar</button></div>`}
   h+=`<div class="grp2"><span>${ico('sun')}Mañana</span></div><div class="chs">${[0,1,2,3].map(s=>chipSlot(dCli,s,ok,mia)).join('')}</div><div class="grp2"><span>${ico('moon')}Tarde</span></div><div class="chs">${[4,5,6,7].map(s=>chipSlot(dCli,s,ok,mia)).join('')}</div>`;
-  if(selC!==null&&!mia&&ok){h+=`<div class="cbar"><div><small>${fd.w} ${fd.n} · ${sedeN(SEDE).s}</small><b>${SLOTS[selC]}</b></div><button class="btn-go" type="button" data-res="${selC}"><span>Confirmar</span><i>${ico('arw')}</i></button></div>`}
+  if(selC!==null&&!mia&&ok){h+=coachCard(dCli,selC)+`<div class="cbar"><div><small>${fd.w} ${fd.n} · ${sedeN(SEDE).s}</small><b>${SLOTS[selC]}</b></div><button class="btn-go" type="button" data-res="${selC}"><span>Confirmar</span><i>${ico('arw')}</i></button></div>`}
   else h+=`<p class="muted fnote">Una clase por día · cancela hasta ${S.cfg.pol.cancel} h antes. Tus próximas clases están en «Mis clases».</p>`;
   return h}
 const rl={reservada:'Reservada',asistio:'Asististe',falto:'No viniste',cancelada:'Cancelada'};
