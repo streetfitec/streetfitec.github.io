@@ -507,6 +507,34 @@ body.acc #reserva{padding-top:1.4rem;min-height:80vh}
 .plg::-webkit-scrollbar{display:none}.plc{scroll-snap-align:start}
 .plt+.plg::before{display:none}}
 .plhint{display:none;text-align:center;font-size:.76rem;color:var(--muted);margin:-.4rem 0 .6rem;letter-spacing:.04em}@media(max-width:799px){.plhint{display:block}}
+
+/* ajustes: sedes x3, cupos simples, visítanos compacto */
+.sedes{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;width:100%;max-width:26rem;gap:.2rem;padding:.25rem}
+.sedes button{justify-content:center;padding:.3rem .5rem;min-height:40px;font-size:.8rem}
+.sedes button .ic{display:none}
+.sedes.pn{max-width:26rem}
+.lv-k #lvSedeN{color:var(--text)}
+.lv-sum{display:inline-flex;align-items:baseline;gap:.35rem;padding:.35rem .8rem;border-radius:999px;background:#E7F4FB;font:700 .74rem var(--f);color:var(--brand-d);white-space:nowrap}.lv-sum b{display:inline;font:400 1.15rem/1 var(--fh);color:var(--brand-d)}
+.lv-h{align-items:flex-start}.lv-h h2{font-size:clamp(1.6rem,6.5vw,2.3rem)}
+.lv-grid{gap:.5rem}
+.lv-s{grid-template-columns:1fr;grid-template-areas:"t" "n" "b";gap:.1rem;padding:.7rem .85rem .75rem;border-radius:16px;background:#F5FAFD}
+.lv-t{font:700 .95rem var(--f);color:var(--text)}
+.lv-n{font:600 .78rem var(--f);color:var(--brand-d)}
+.lv-b{height:4px;margin:.45rem 0 0}
+.lv-s.low .lv-n{color:#B45309;font:600 .78rem var(--f)}.lv-s.full .lv-n{color:#B91C1C;font:600 .78rem var(--f)}
+.lv-s.off .lv-n{color:var(--muted)}
+.lv-days button{padding:.4rem .3rem;border-radius:14px}.lv-days button b{font-size:1.15rem}
+@media(min-width:800px){.lv-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.vs{display:grid;gap:.6rem;margin-top:1.1rem;max-width:34rem}
+.vs a{text-decoration:none;color:var(--text)}
+.vs-l{background:#fff;border-radius:20px;padding:.3rem .4rem;box-shadow:0 10px 26px -18px rgba(4,18,26,.6)}
+.vs-l a{display:flex;align-items:center;gap:.75rem;padding:.7rem .7rem;border-radius:14px}
+.vs-l a+a{border-top:1px solid #E5EEF3;border-radius:0}
+.vs-l .ic{flex:none;width:1.3rem;height:1.3rem;fill:none;stroke:var(--brand-d);stroke-width:2}
+.vs-l b{display:block;font:700 .95rem var(--f)}.vs-l small{display:block;color:var(--muted);font-size:.8rem;margin-top:.1rem}
+.vs-c{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.vs-c a{display:grid;gap:.1rem;padding:.75rem .9rem;border-radius:16px;background:rgba(255,255,255,.95);font:700 .88rem var(--f);box-shadow:0 8px 20px -16px rgba(4,18,26,.6)}
+.vs-c small{font:500 .74rem var(--f);color:var(--muted);overflow-wrap:anywhere}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -522,10 +550,9 @@ body.acc #reserva{padding-top:1.4rem;min-height:80vh}
 <!-- ========== CLIENTE (LANDING + RESERVA) ========== -->
 <div class="view" id="v-cliente">
   <nav class="acc-bar"><button type="button" class="acc-back" data-home="1"><svg class="ic"><use href="#i-arw"/></svg>Inicio</button><img src="img/logo.jpg" alt="Street FIT" width="36" height="36"><b>Mi cuenta</b></nav>
-  <a class="lp-login" href="#cuenta" data-acc="1">Acceder</a>
   <header class="lp-top">
     <div class="lp-hero"><div class="lp-bg" aria-hidden="true"></div><img class="lp-splat" src="img/splat.png" alt="" aria-hidden="true"><div class="lp-hc">
-      <p class="lp-over rv">Centro de acondicionamiento físico · Izamba, Ambato</p>
+      <p class="lp-over rv">Izamba · Ambato Padel Center · Cumbayá</p>
       <img class="lp-logo rv" style="--d:.05s" src="img/logo.jpg" alt="Street FIT" width="96" height="96">
       <h1 class="lp-h rv" style="--d:.1s">STREET <em>FIT</em></h1>
       <p class="lp-tag rv" style="--d:.2s">Entrena con <em class="s">control.</em></p>
@@ -535,11 +562,11 @@ body.acc #reserva{padding-top:1.4rem;min-height:80vh}
   </header>
 
   <section class="lv-sec" id="cupos"><div class="lp-wrap">
-    <div class="lv-card rv"><div class="lv-h"><div><p class="lv-k"><i class="lv-dot"></i> En vivo</p><h2>Cupos <em class="s">disponibles</em></h2></div><div class="lv-sum" id="lvSum"></div></div>
+    <div class="lv-card rv"><div class="lv-h"><div><p class="lv-k"><i class="lv-dot"></i> En vivo · <span id="lvSedeN"></span></p><h2>Cupos <em class="s">disponibles</em></h2></div><div class="lv-sum" id="lvSum"></div></div>
     <div id="lvSedes"></div>
     <div class="lv-days" id="lvDays" role="group" aria-label="Día"></div>
     <div class="lv-grid" id="lvGrid"></div>
-    <p class="lv-foot">Se actualiza al instante · 10 cupos por horario · Toca un horario para reservar</p></div>
+    <p class="lv-foot">Se actualiza al instante · Toca un horario para reservar</p></div>
   </div></section>
 
   <section class="lp-tiles"><div class="lp-wrap">
@@ -586,11 +613,16 @@ body.acc #reserva{padding-top:1.4rem;min-height:80vh}
   <section class="lp-sec alt" id="visita"><div class="lp-wrap">
     <p class="lp-k rv"><i class="dot"></i> Visítanos</p>
     <h2 class="lp-t rv">Ven a <em class="s">entrenar</em></h2>
-    <div class="lp-visit rv">
-      <a href="https://www.google.com/maps/search/?api=1&query=Av.+Pedro+V%C3%A1squez+y+Pasaje+Sevilla+Izamba+Ambato" target="_blank" rel="noopener"><b>Sede Izamba</b><span>Av. Pedro Vásconez y Pasaje Sevilla, Izamba</span></a>
-      <a href="https://www.google.com/maps/search/?api=1&query=Ambato+Padel+Center+Ambato" target="_blank" rel="noopener"><b>Sede Ambato Padel Center (APC)</b><span>Ambato</span></a>
-      <a href="https://wa.me/593995760341" target="_blank" rel="noopener"><b>WhatsApp</b><span>+593 99 576 0341</span></a>
-      <a href="https://www.instagram.com/streetfit.ambato" target="_blank" rel="noopener"><b>Instagram</b><span>@streetfit.ambato</span></a>
+    <div class="vs rv">
+      <div class="vs-l">
+        <a href="https://www.google.com/maps/search/?api=1&query=Av.+Pedro+V%C3%A1squez+y+Pasaje+Sevilla+Izamba+Ambato" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg><span><b>Izamba</b><small>Av. Pedro Vásconez y Pasaje Sevilla</small></span></a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Ambato+Padel+Center+Ambato" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg><span><b>Ambato Padel Center</b><small>Ambato</small></span></a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Cumbay%C3%A1+Quito" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg><span><b>Cumbayá</b><small>Quito</small></span></a>
+      </div>
+      <div class="vs-c">
+        <a href="https://wa.me/593995760341" target="_blank" rel="noopener">WhatsApp<small>+593 99 576 0341</small></a>
+        <a href="https://www.instagram.com/streetfit.ambato" target="_blank" rel="noopener">Instagram<small>@streetfit.ambato</small></a>
+      </div>
     </div>
   </div></section>
 
@@ -694,11 +726,11 @@ if(bc)bc.onmessage=sync;addEventListener('storage',e=>{if(e.key===K)sync()});
 const QR=["/jP8FhBuhLt0hduprsEJB/qv4AwAqmiWIqlJzcFo+93xcwBxK/iiUEhLuuqt0KuurcsEe7/rcoA=", "/hv8EpBuort11dutrsFVB/qv4BcAviviJUrPnSN6gzZnS4BvE/kscFfFuull1UkurSkEg1/vSgA=", "/lP8ENBukLt01dujrsFhB/qv4AQAlv0EbqljlOVQn0v5cwBTY/hrcFxLuk591TnulcsEsp/oVgA=", "/mv8FhBuirt0NdurrsEJB/qv4AwAqkiSbalNjcAr+9jxcwBhK/giUExLusqN0qqutcsEO7/vcoA=", "/pP8F1ButLt09duursENB/qv4AMAn6y94Va66bBwILO0JgBsn/u+MFu0uttN1cYugJ8EzW/rAwA=", "/mv8ERBuort1VdutrsFlB/qv4BMAvivmCUr7pSPQgz13S4BfE/kscFvFuqlF10kutSkEg1/rSgA=", "/iP8FlBulLt0VduprsEZB/qv4AQAqmiQQqlF5cGzu9DpcwBxK/giUEBLuqrN06uurcsE+7/tcoA=", "/nP8FtBukrt0dduvrsEJB/qv4AgAqkiRR6lF/cCa+9RpcwBBK/giUEhDuuqt06qupcsEO7/pcoA=", "/lv8FVBunLt0RdutrsE5B/qv4AwAqmiRJKl1hcFz+9p5cwBhK/iiUEBDuoqt06uupcsEe7/pcoA=", "/iP8FZBuhrt0ldusrsEVB/qv4AMAqhCQThFy2iBBBNTiqwBaq/lccEe5uvct0huuojMEhj/sqoA=", "/nP8FdBuirt0FdusrsElB/qv4A8AqhCUqxFmmiHAhNEgqwBaq/nccEu5utct0RuuojMExv/oqoA=", "/hP8FRBulLt0JdusrsEFB/qv4AcAqhCT4hFKuiHBxNi8qwBaq/jccE+5uvct0xuuojMERn/uqoA=", "/hv8FJBujLt0JduursElB/qv4AcAqlCXwRFqiiF5BN20qwBaq/hccEu5upct0BmuoisEhr/sqoA=", "/nv8FFBukrt0FduursEFB/qv4A8AqlCQiBFGqiF4RNQoqwBaq/lccE+5urct0hmuoisEBj/qqoA=", "/iv8FBBunrt0lduursE1B/qv4AMAqlCUbRFS6iD5xNHqqwBaq/nccEO5upct0RmuoisERv/uqoA=", "/kv8FNBugLt0pduursEVB/qv4AsAqlCTJBF+yiD4hNh2qwBaq/jccEe5urct0xmuoisExn/oqoA=", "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", "/gv8EVBunLt0NduirsFNB/qv4A8AlsUGJBFx8wTRYEfyqwBo4/iVUFe5ulOd1IvumjMETx/pjgA=", "/jP8FlBunLt05duqrsE1B/qv4AsAqhCUrhFv2iHQRNEwqwBKq/hccEu5urdN0RuuoisEBj/sqoA=", "/sP8ENBuhrt1JduorsFpB/qv4BMAi7fN7coWrPrDjfBg4gBnH/ux0EMrurPd0MDulPEED9/q44A=", "/gP8FtBujrt0VduqrsElB/qv4A8AqhCXAhFXuiBQhN1uqwBKq/nccEO5urdN0BuuoisExn/uqoA=", "/kv8FBBulrt0JduursE1B/qv4AMAqhCXaxFd6iHZxNQmqwBqq/nccEu5updN0xuuojsEhr/uqoA=", "/iv8FNBuiLt0FduursEVB/qv4AsAqhCQIhFxyiHYhN26qwBqq/jccE+5urdN0RuuojsEBj/oqoA=", "/nv8FJBuhLt0lduursElB/qv4AcAqhCUxxFliiBZBNh4qwBqq/hccEO5updN0huuojsERv/sqoA=", "/hv8FFBumrt0pduursEFB/qv4A8AqhCTjhFJqiBYRNHkqwBqq/lccEe5urdN0BuuojsExn/qqoA=", "/pv8ERBuqLt0JdulrsFtB/qv4AkAo0EvQbvZl3Q5bnm5/gBQA/sJMEUTukId0bEut3cELB/t/4A=", "/iv8F1Bugrt0tduorsElB/qv4AsAqhCSohFg4iCShNVwqwB6q/lccEu5urdN0RuuoiMEBj/uqoA=", "/hv8E9Butrt1BduursFZB/qv4BQAvnPgb/L6msKZPDM8k4B0k/hSUFQ3uvTF1vguusEEfh/skgA=", "/jP8FRBunLt05duqrsElB/qv4AsAqjCTzhFqqiAyhNi4qwBqq/lccEuxutct0hquqjMEhv/qqoA=", "/jP8ERBuurt15dusrsFJB/qv4BAAvlPir/LIssO5/DKqk4Bkk/nSUFw/upSl1PkustEEPp/qkgA=", "/lv8FFBumrt01duorsElB/qv4AMAqnCQpBFmuiCLBNQsqwBqq/jccEuxupct0xiuqisExr/uqoA=", "/jv8FJBuhLt05duorsEFB/qv4AsAqnCX7RFKmiCKRN2wqwBqq/nccE+xurct0RiuqisERj/oqoA=", "/mv8FNBuiLt0ZduorsE1B/qv4AcAqnCTCBFe2iELxNhyqwBqq/lccEOxupct0hiuqisEBv/sqoA=", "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"];
 const HOY=new Date();HOY.setHours(12,0,0,0);
 /* ---- Reglas ---- */
-const SEDES=[{id:'iz',n:'Izamba',s:'Izamba'},{id:'apc',n:'Ambato Padel Center',s:'APC'}];let SEDE='iz';try{const q=localStorage.getItem('sf_sede');if(SEDES.some(x=>x.id===q))SEDE=q}catch(_){}
+const SEDES=[{id:'iz',n:'Izamba',s:'Izamba'},{id:'apc',n:'Ambato Padel Center',s:'APC'},{id:'cum',n:'Cumbayá',s:'Cumbayá'}];let SEDE='iz';try{const q=localStorage.getItem('sf_sede');if(SEDES.some(x=>x.id===q))SEDE=q}catch(_){}
 const SLS=()=>S.cfg.sedes[SEDE].slots,ASG=()=>S.cfg.sedes[SEDE].asg,sedeN=id=>(SEDES.find(x=>x.id===id)||SEDES[0]),slL=r=>SLOTS[r.slot]+' · '+sedeN(r.sede||'iz').s;
-function migrar(){if(!S.cfg.sedes){S.cfg.sedes={iz:{slots:S.cfg.slots,asg:S.cfg.asg},apc:{slots:SLOTS.map(()=>({on:true,cap:10})),asg:JSON.parse(JSON.stringify(S.cfg.asg))}};delete S.cfg.slots;delete S.cfg.asg}S.reservas.forEach(r=>{if(!r.sede)r.sede='iz'})}
+function migrar(){if(!S.cfg.sedes){S.cfg.sedes={iz:{slots:S.cfg.slots,asg:S.cfg.asg},apc:{slots:SLOTS.map(()=>({on:true,cap:10})),asg:JSON.parse(JSON.stringify(S.cfg.asg))}};delete S.cfg.slots;delete S.cfg.asg}SEDES.forEach(x=>{if(!S.cfg.sedes[x.id])S.cfg.sedes[x.id]={slots:SLOTS.map(()=>({on:true,cap:10})),asg:JSON.parse(JSON.stringify(S.cfg.sedes.iz.asg))}});S.reservas.forEach(r=>{if(!r.sede)r.sede='iz'})}
 migrar();
-function sedeBar(cls){return`<div class="sedes ${cls||''}" role="group" aria-label="Sede">${SEDES.map(x=>`<button type="button" data-sede="${x.id}" aria-pressed="${x.id===SEDE}"><svg class="ic"><use href="#i-pin"/></svg>${x.n}</button>`).join('')}</div>`}
+function sedeBar(cls){return`<div class="sedes ${cls||''}" role="group" aria-label="Sede">${SEDES.map(x=>`<button type="button" data-sede="${x.id}" aria-pressed="${x.id===SEDE}" title="${x.n}"><svg class="ic"><use href="#i-pin"/></svg>${x.s}</button>`).join('')}</div>`}
 const capOf=s=>SLS()[s].cap,abierto=s=>SLS()[s].on;
 const totCap=()=>SLOTS.reduce((a,_,s)=>a+(abierto(s)?capOf(s):0),0);
 const nameT=id=>(S.cfg.team.find(t=>t.id===id)||{nombre:'—'}).nombre;
@@ -794,12 +826,12 @@ function openFicha(id){const c=C(id),own=role==='dueno',d=diasA(c),hs=S.reservas
 function renderHero(){const f=DIAS[0],tot=SLOTS.reduce((a,_,s)=>a+(abierto(s)?lista(f,s).length:0),0),cap=Math.max(1,totCap()),libres=cap-tot,e=$('#hChip');if(e)e.textContent='Hoy quedan '+libres+' cupos · '+sedeN(SEDE).s}
 let planTab='Personalizadas';
 let lvDay=0;
-function renderLive(){const g=$('#lvGrid');if(!g)return;$('#lvSedes').innerHTML=sedeBar();const f=DIAS[lvDay]||DIAS[0];
+function renderLive(){const g=$('#lvGrid');if(!g)return;$('#lvSedes').innerHTML=sedeBar();$('#lvSedeN').textContent=sedeN(SEDE).n;const f=DIAS[lvDay]||DIAS[0];
  $('#lvDays').innerHTML=DIAS.map((d,i)=>{const p=dparts(d);return `<button type="button" data-lvd="${i}" aria-pressed="${i===lvDay}"><span>${i===0?'Hoy':p.w}</span><b>${p.n}</b></button>`}).join('');
  let libTot=0;
  g.innerHTML=SLOTS.map((t,s)=>{const cap=capOf(s),on=abierto(s),n=lista(f,s).length,lib=Math.max(0,cap-n),pc=cap?Math.min(100,Math.round(n/cap*100)):100,st=!on?'off':lib===0?'full':lib<=3?'low':'ok';if(on)libTot+=lib;
-  return `<button type="button" class="lv-s ${st}" data-lvs="${s}" ${on?'':'disabled'}><span class="lv-t">${t}</span><span class="lv-n">${on?(lib===0?'Lleno':lib):'—'}</span><span class="lv-l">${on?(lib===0?'sin cupos':lib===1?'cupo':'cupos'):'cerrado'}</span><i class="lv-b"><u style="width:${on?pc:100}%"></u></i></button>`}).join('');
- $('#lvSum').innerHTML=`<b>${libTot}</b><span>cupos libres</span>`}
+  return `<button type="button" class="lv-s ${st}" data-lvs="${s}" ${on?'':'disabled'}><span class="lv-t">${t}</span><span class="lv-n">${on?(lib===0?'Lleno':lib+(lib===1?' cupo':' cupos')):'Cerrado'}</span><i class="lv-b"><u style="width:${on?pc:100}%"></u></i></button>`}).join('');
+ $('#lvSum').innerHTML=`<b>${libTot}</b> cupos libres`}
 function renderPlanes(){const b=$('#planesBox');if(!b)return;const on=planesOn(),g=['Personalizadas','Uno a uno'].filter(n=>on.some(k=>PLANES[k].g===n));if(!g.includes(planTab))planTab=g[0];
   const ks=on.filter(k=>PLANES[k].g===planTab);b.innerHTML=`<div class="plt" role="group" aria-label="Tipo de plan">${g.map(n=>`<button type="button" data-pgt="${n}" aria-pressed="${n===planTab}">${n}</button>`).join('')}</div><div class="plg">${ks.map((k,i)=>{const P=PLANES[k],top=i===ks.length-1,ppc=P.p/P.c;return`<article class="plc ${top?'top':''}">${top?'<span class="badge">Más completo</span>':''}<h3>${P.n}</h3><div class="pr">${money(P.p)}<small>/mes</small></div><ul class="pl"><li><svg class="ic"><use href="#i-check"/></svg><b>${P.c}</b> clases al mes</li><li><svg class="ic"><use href="#i-check"/></svg>Sesiones de 1 hora</li><li><svg class="ic"><use href="#i-check"/></svg>Reserva y cupos en vivo</li></ul><div class="pe">${money(ppc)}<small> por clase</small></div><button class="lp-btn" type="button" data-pick="${k}">Elegir plan</button></article>`}).join('')}</div><p class="plhint">Desliza para ver los demás planes →</p>`}
 /* ---- QR ---- */
