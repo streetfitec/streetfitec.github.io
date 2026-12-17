@@ -660,6 +660,45 @@ html[data-mode=panel] body:has(#v-panel:not([hidden])) #pSplash{display:none}
 .ctabs .pt-i[aria-selected=true]{background:#04121A!important;border-color:#04121A!important;color:#fff!important;box-shadow:4px 4px 0 #1AA3DD!important}
 .ctabs .pt-i[aria-selected=true] b{color:#fff}
 .ctabs .pt-i[aria-selected=true] .pm-ic{background:#1AA3DD!important}.ctabs .pt-i[aria-selected=true] .pm-ic svg{stroke:#fff}
+
+/* asistencia QR */
+.pt-g.n3{grid-template-columns:repeat(3,minmax(0,1fr))}.pt-g.n8{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(min-width:760px){.pt-g.n8{grid-template-columns:repeat(8,minmax(0,1fr))}.pt-g.n3{grid-template-columns:repeat(3,minmax(0,9rem))}}
+.ac2{display:grid;gap:1rem;margin-top:1rem}@media(min-width:800px){.ac2{grid-template-columns:1fr 1fr}}
+.ac{display:grid;gap:.6rem;align-content:start;padding:1.1rem;border-radius:22px;background:#fff;border:2.5px solid #04121A;box-shadow:4px 4px 0 #1AA3DD}
+.ac h3{font:400 1.45rem/1.1 var(--fh);text-transform:uppercase;margin:0}.ac p{color:var(--muted);font-size:.9rem;margin:0}
+.sqs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin-top:.3rem}
+.sq{display:grid;justify-items:center;gap:.45rem;padding:.7rem;border-radius:18px;background:#F3F8FB;border:1.5px solid var(--line);text-align:center}
+.sq img{width:100%;max-width:130px;height:auto;border-radius:10px;background:#fff;border:2px solid #04121A}
+.sq b{font-size:.85rem}.sqb{display:grid;gap:.35rem;width:100%}.sqb .btn{width:100%;justify-content:center;text-align:center;text-decoration:none}
+.sedescan{width:100%;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:.8rem;text-align:left;padding:.8rem 1rem;margin:.1rem 6px 6px 0;width:calc(100% - 6px);box-sizing:border-box;border-radius:20px;border:3px solid #fff;background:#04121A;color:#fff;cursor:pointer;font-family:var(--f);box-shadow:5px 5px 0 rgba(4,18,26,.55)}
+.sedescan .si{display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:14px;background:#1AA3DD}.sedescan .si svg{width:1.5rem;height:1.5rem;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sedescan b{display:block;font:400 1.35rem/1 var(--fh);text-transform:uppercase}.sedescan small{opacity:.8;font-size:.78rem}
+.sedescan:active{transform:translate(3px,3px);box-shadow:2px 2px 0 rgba(4,18,26,.55)}
+/* escáner */
+.scan{position:fixed;inset:0;z-index:300;background:#04121A;color:#fff;display:flex;flex-direction:column}.scan[hidden]{display:none}
+.scan-top{display:flex;justify-content:space-between;align-items:center;padding:calc(.8rem + env(safe-area-inset-top)) 1rem .8rem}.scan-top b{font:400 1.5rem var(--fh);text-transform:uppercase}
+.scan-top button{width:2.6rem;height:2.6rem;border-radius:50%;border:2px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-size:1.5rem;line-height:1;cursor:pointer}
+.scan-cam{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}.scan-cam[hidden]{display:none}
+.scan-cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scan-fr{position:relative;width:min(70vw,300px);aspect-ratio:1;z-index:2;box-shadow:0 0 0 100vmax rgba(4,18,26,.55)}
+.scan-fr i{position:absolute;width:34px;height:34px;border:5px solid #1AA3DD}
+.scan-fr i:nth-child(1){left:-3px;top:-3px;border-right:0;border-bottom:0;border-top-left-radius:16px}.scan-fr i:nth-child(2){right:-3px;top:-3px;border-left:0;border-bottom:0;border-top-right-radius:16px}
+.scan-fr i:nth-child(3){left:-3px;bottom:-3px;border-right:0;border-top:0;border-bottom-left-radius:16px}.scan-fr i:nth-child(4){right:-3px;bottom:-3px;border-left:0;border-top:0;border-bottom-right-radius:16px}
+.scan-h{position:relative;z-index:2;margin:1.2rem 1rem 0;text-align:center;font-weight:700;text-shadow:0 2px 8px #000}
+.scan-st{position:relative;z-index:2;margin:.5rem 1.2rem 0;text-align:center;font-size:.9rem;color:#BFE6F7;text-shadow:0 2px 8px #000}
+.scan-man{position:relative;z-index:2;display:flex;gap:.5rem;margin:1.2rem 1rem calc(1rem + env(safe-area-inset-bottom));width:calc(100% - 2rem);max-width:26rem}.scan-man[hidden]{display:none}
+.scan-man input{flex:1;min-width:0;min-height:46px;border-radius:14px;border:2px solid #fff;padding:0 .9rem;font:500 .95rem var(--f);background:#fff;color:#04121A}
+.scan-res{flex:1;display:grid;place-items:center;padding:1.2rem;background:linear-gradient(160deg,#1AA3DD,#0B6E9C)}.scan-res[hidden]{display:none}
+.sr{width:100%;max-width:24rem;display:grid;justify-items:center;gap:.6rem;text-align:center;padding:1.6rem 1.2rem 1.3rem;border-radius:28px;background:#fff;color:#04121A;border:3px solid #04121A;box-shadow:7px 7px 0 #04121A}
+.sri{display:grid;place-items:center;width:4.4rem;height:4.4rem;border-radius:50%;font:800 2.2rem/1 var(--f);color:#fff;background:#1DB954;border:3px solid #04121A}
+.sr.no .sri{background:#EF4444}.sr.wait .sri{background:#F59E0B}
+.sr h3{font:400 1.9rem/1 var(--fh);text-transform:uppercase;margin:.2rem 0 0}.srt{font:700 1.02rem var(--f)}.sr p{margin:0;color:#4B5E6A;font-size:.92rem}.sr small{font:700 .8rem var(--f);color:#0B6E9C;letter-spacing:.04em}
+.srb{display:grid;gap:.5rem;width:100%;margin-top:.7rem}.srb .btn,.srb .btn-go{width:100%;justify-content:center}
+/* cartel */
+#cartel{display:none}
+@media print{body>*:not(#cartel){display:none!important}#cartel{display:block!important;position:static}
+.ct{display:grid;justify-items:center;gap:14px;text-align:center;padding:30px;font-family:Inter,sans-serif;color:#04121A}.ct img:first-child{border-radius:50%}.ct h1{font:400 56px/1 Anton,Impact,sans-serif;text-transform:uppercase;margin:0}.ct p{font-size:20px;max-width:560px;margin:0}.ctq{border:6px solid #04121A;border-radius:24px}.ct h2{font:400 44px/1 Anton,Impact,sans-serif;text-transform:uppercase;margin:0;color:#0B6E9C}.ct small{font-size:14px;color:#555}}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -756,6 +795,16 @@ html[data-mode=panel] body:has(#v-panel:not([hidden])) #pSplash{display:none}
   </div>
 
 <!-- ========== PANEL ========== -->
+<div id="scan" class="scan" hidden>
+  <div class="scan-top"><b id="scanT"></b><button type="button" data-scanx aria-label="Cerrar">×</button></div>
+  <div id="scanCam" class="scan-cam"><video id="scanV" playsinline muted></video><canvas id="scanC" hidden></canvas>
+    <div class="scan-fr" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <p id="scanH" class="scan-h"></p><p id="scanSt" class="scan-st" role="status"></p>
+    <form id="scanMan" class="scan-man" hidden><input id="scanIn" placeholder="o escribe el código (ej.: 12 o SF-C12)" autocomplete="off" aria-label="Código del alumno"><button class="btn btn--sm" type="submit">Verificar</button></form>
+  </div>
+  <div id="scanRes" class="scan-res" hidden></div>
+</div>
+<div id="cartel" aria-hidden="true"></div>
 <div id="pMenu" class="pm" hidden></div>
 <div id="pSplash"><img src="../img/logo.jpg" alt="Street FIT" width="96" height="96"><h1>Panel</h1><p>Solo para el dueño y el equipo de Street FIT.</p><button class="btn-go" type="button" data-staff><span>Ingresar con PIN</span><i><svg class="ic"><use href="#i-arw"/></svg></i></button><button class="btn btn--ghost pinst" type="button" data-inst>Instalar app en mi celular</button></div>
 <div class="view" id="v-panel" hidden><main class="wrap app">
@@ -801,6 +850,7 @@ html[data-mode=panel] body:has(#v-panel:not([hidden])) #pSplash{display:none}
 
   <div class="pview" data-ptab="reportes"><section class="card" id="reportes"></section></div>
   <div class="pview" data-ptab="config"><div class="cfgs" id="config"></div></div>
+  <div class="pview" data-ptab="asist"><section class="card" id="asist"></section></div>
 
     <p class="foot">© Street FIT · Izamba, Ambato · <button class="lnk" type="button" data-staff>Acceso del equipo</button></p>
 </main></div>
@@ -909,7 +959,7 @@ function renderPortal(){if(cstage!=='reg'&&!(cur&&C(cur))){cur=null;animRings=fa
   const c=C(cur),ok=acceso(c),tot=PLANES[c.plan].c,pr=Math.min(100,Math.round(c.clases/tot*100)),v=new Date(c.vence+'T12:00'),vt=v.getDate()+' '+v.toLocaleDateString('es-EC',{month:'short'}).replace('.',''),st=ok?'ok':c.congelado?'sin':c.pago==='revision'?'revision':'sin';
   let h=`<div class="me"><span class="pass-t"><i></i>Pase Street FIT</span><div class="id"><span class="av big" style="--c:${avc(c.id)}">${ini(c.nombre)}</span><div><p class="tag">Hola</p><h3>${esc(c.nombre)}</h3><p class="muted">${c.pago==='ok'||c.clases?pname(c.plan)+' · vence '+vt:'Sin plan activo'}</p></div></div>
   <div class="bal2"><div class="pring" style="--p:${pr}" aria-label="${c.clases} clases disponibles"><b>${c.clases}</b></div><div><span class="tag">Clases disponibles</span><br><span class="pill" data-s="${st}">${ok?'Acceso activo':c.congelado?'Plan congelado':c.pago==='revision'?'Pago en revisión':c.pago==='ok'?'Sin clases':'Sin acceso'}</span></div></div>
-  <button class="qrbig2 ${ok?'':'off'}" type="button" data-qr="${c.id}"><span class="qq">${qrSvg(c.id,150)}</span><span class="qt"><b>Mi pase QR</b><small>${ok?'Muéstralo en la puerta para entrar':'Se activa cuando tengas un plan'}</small><em>Toca para ampliar</em></span></button></div>`;
+  <button class="qrbig2 ${ok?'':'off'}" type="button" data-qr="${c.id}"><span class="qq">${qrSvg(c.id,150)}</span><span class="qt"><b>Mi pase QR</b><small>${ok?'Muéstralo en la puerta para entrar':'Se activa cuando tengas un plan'}</small><em>Toca para ampliar</em></span></button>${ok?`<button class="sedescan" type="button" data-scansede><span class="si">${QRI}</span><span><b>Registrar mi asistencia</b><small>Escanea el QR de la sede</small></span></button>`:''}</div>`;
   h+=`<div class="ctabs pt-g" role="tablist" aria-label="Mi cuenta">${[['reservar','Reservar',PIC.hoy],['clases','Mis clases',CIC.clases],['pagos','Pagos',PIC.pagos],['perfil','Perfil',PIC.clientes]].map(t=>`<button type="button" role="tab" class="pt-i" data-ct="${t[0]}" aria-selected="${ctab===t[0]}"><span class="pm-ic">${t[2]}</span><b>${t[1]}</b></button>`).join('')}</div>`;
   if(!ok&&ctab==='reservar'){
     if(c.congelado)h+=`<div class="lockbox" role="status"><b>Tu plan está congelado</b><span class="muted">Hablaremos con recepción para reactivarlo cuando vuelvas.</span></div>`;
@@ -987,11 +1037,12 @@ const stg=(n,s)=>!abierto(s)?['Cerrado','lo']:n>=capOf(s)?['Completo','full']:n/
 const dm=f=>f.slice(5).split('-').reverse().join('/');
 const proximas=cid=>S.reservas.filter(r=>r.cid===cid&&r.estado==='reservada'&&r.fecha>=DIAS[0]).sort((a,b)=>a.fecha.localeCompare(b.fecha)||a.slot-b.slot);
 const PIC={menu:'<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',hoy:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>',horarios:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',equipo:'<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 5a3.2 3.2 0 0 1 0 6M18 14c2.2.6 3.5 2.6 3.5 5"/></svg>',clientes:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>',pagos:'<svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19M6.5 15h4"/></svg>',reportes:'<svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',config:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>'};
+const QRI='<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20h1"/></svg>';PIC.asist=QRI;
 const CIC={clases:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg>'};
-const PT=[['hoy','Hoy'],['horarios','Horarios'],['equipo','Equipo'],['clientes','Clientes'],['pagos','Pagos'],['reportes','Reportes'],['config','Configuración']];
+const PT=[['hoy','Hoy'],['horarios','Horarios'],['equipo','Equipo'],['clientes','Clientes'],['pagos','Pagos'],['reportes','Reportes'],['config','Configuración'],['asist','Asistencia QR']];
 const dl=d=>d<0?`<span class="dl bad">Venció hace ${-d} d</span>`:d===0?'<span class="dl bad">Vence hoy</span>':d<=7?`<span class="dl warn">En ${d} d</span>`:`<span class="dl ok">En ${d} d</span>`;
-function renderPT(){const own=role==='dueno',al=own?PT:PT.filter(p=>p[0]==='hoy'||p[0]==='clientes');if(!al.find(p=>p[0]===ptab))ptab='hoy';
-  const SH={config:'Ajustes'};
+function renderPT(){const own=role==='dueno',al=own?PT:PT.filter(p=>p[0]==='hoy'||p[0]==='clientes'||p[0]==='asist');if(!al.find(p=>p[0]===ptab))ptab='hoy';
+  const SH={config:'Ajustes',asist:'Asistencia'};
   $('#ptabs').innerHTML=`<div class="pt-g n${al.length}" role="tablist" aria-label="Secciones del panel">${al.map(p=>`<button type="button" role="tab" class="pt-i" data-pt="${p[0]}" aria-selected="${p[0]===ptab}"><span class="pm-ic">${PIC[p[0]]||''}</span><b>${SH[p[0]]||p[1]}</b></button>`).join('')}</div>`;
   $$('.pview').forEach(e=>e.hidden=e.dataset.ptab!==ptab)}
 function renderPanel(){const own=role==='dueno',dp=dparts(dPan);if(SEDE==='all'&&!own)SEDE='iz';{const e=$('#pSede');if(e)e.innerHTML=sedeBar('pn')}
@@ -1012,7 +1063,7 @@ function renderPanel(){const own=role==='dueno',dp=dparts(dPan);if(SEDE==='all'&
   $('#detalle').innerHTML=`<div class="dhead"><div><h2 class="h2s" style="margin:0">${SLOTS[selSlot]} · ${dp.l}</h2><p class="sub2">${!abierto(selSlot)?'Horario cerrado':x.n>=cs?'Horario lleno':'Quedan '+(cs-x.n)+' cupos'}${SEDE==='all'?' · todas las sedes':' · '+esc(nameT(asg[0]))+' y '+esc(nameT(asg[1]))}</p></div><div class="acts"><button class="btn btn--ghost btn--sm" data-allok type="button" ${x.pe?'':'disabled'}>Pasar lista: todos asistieron</button><button class="btn btn--ghost btn--sm" data-copy type="button" ${L.length?'':'disabled'}>Copiar lista</button></div></div>
    <div class="chips"><span><b>${x.n}</b> reservaron</span><span><b>${x.pe}</b> por llegar</span><span><b>${x.as}</b> asistieron</span><span><b>${x.fa}</b> no vinieron</span><span><b>${Math.max(0,cs-x.n)}</b> cupos libres</span></div>
    <ul class="roster">${ros}</ul>
-   <h3 class="tag" style="margin:1.2rem 0 .5rem">Control de puerta · nombre o código QR</h3><div class="gate"><input id="gateIn" placeholder="Nombre o código (ej.: Ana o SF-C2)" aria-label="Nombre o código de quien llega"><button class="btn btn--sm" id="gateBtn" type="button">Verificar reserva</button></div>${gateMsg?`<p class="msg ${gateMsg.ok?'ok':'no'}" role="status" style="margin-top:.6rem">${esc(gateMsg.t)}</p>`:''}`;
+   <h3 class="tag" style="margin:1.2rem 0 .5rem">Control de puerta · nombre o código QR</h3><div class="gate"><input id="gateIn" placeholder="Nombre o código (ej.: Ana o SF-C2)" aria-label="Nombre o código de quien llega"><button class="btn btn--sm" id="gateBtn" type="button">Verificar reserva</button><button class="btn btn--ghost btn--sm" type="button" data-scancoach>Escanear acceso</button></div>${gateMsg?`<p class="msg ${gateMsg.ok?'ok':'no'}" role="status" style="margin-top:.6rem">${esc(gateMsg.t)}</p>`:''}`;
   const pocas=[],ll=[],bj=[];SLOTS.forEach((t,s)=>{const n=E[s].n;if(!abierto(s))return;lista(dPan,s).forEach(r=>{const c=C(r.cid);if(c.clases<=1)pocas.push({c,t})});if(n/capOf(s)>=.8)ll.push({t,n,s});else if(n/capOf(s)<=.3)bj.push({t,n,s})});
   const li=(a,b)=>`<li><span>${a}</span><span class="tg">${b}</span></li>`;
   let al=`<div class="card"><h3>Pocas clases hoy <span class="cnt2">${pocas.length}</span></h3><ul>${pocas.length?pocas.map(o=>li('<b>'+esc(o.c.nombre)+'</b> · '+o.t,o.c.clases===0?'Última':'1 clase')).join(''):'<li class="none">Nadie del día está por quedarse sin clases.</li>'}</ul></div>
@@ -1090,7 +1141,77 @@ function puerta(){const v=$('#gateIn').value.trim();if(!v)return;
   const m=v.match(/^sf-c(\d+)$/i);let cs;if(m){const c=C('c'+m[1]);cs=c?[c]:[]}else cs=S.clientes.filter(c=>c.nombre.toLowerCase().includes(v.toLowerCase()));
   gateMsg=cs.length?verifica(cs[0]):{ok:false,t:'No está en la lista de clientes. No se atiende.'};
   track('puerta',{ok:gateMsg.ok});renderAll()}
-function renderAll(){applyPlanes();renderPlanes();renderLive();renderWho();renderPortal();renderPanel();renderHero();if(SEDE==='all'){const ph=t=>`<div class="dhead"><div><h2 class="h2s" style="margin:0">${t}</h2><p class="sub2">Esto se edita por sede. Elige una sede para continuar.</p></div></div><div class="sedes pn" style="margin-top:1rem">${SEDES.map(x=>`<button type="button" data-sede="${x.id}">${x.n}</button>`).join('')}</div>`;const h=$('#horarios'),e=$('#equipo'),a=$('#asignar');if(h)h.innerHTML=ph('Control de horarios');if(e)e.innerHTML=ph('Tu equipo');if(a)a.innerHTML=''}}
+
+/* ===== Asistencia por QR ===== */
+const hhmm=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+function slotMin(sl){const m=SLOTS[sl].match(/(\d+)\D+(\d+)\s*(am|pm)/i);let a=+m[1],b=+m[2];if(m[3].toLowerCase()==='pm'){if(a<12)a+=12;if(b<12)b+=12}return[a*60,b*60]}
+const hmTxt=min=>Math.floor(min/60)+':'+String(min%60).padStart(2,'0');
+function checkin(cid,sedeId,via,force){
+  const c=C(cid);if(!c)return{ok:false,t:'No encontramos a este alumno.'};
+  const hoy=iso(new Date()),rs=S.reservas.filter(r=>r.cid===cid&&r.fecha===hoy&&r.estado!=='cancelada');
+  const r=sedeId?rs.find(x=>(x.sede||'iz')===sedeId):rs[0];
+  if(!r){
+    if(rs.length&&sedeId)return{ok:false,c,t:'Tu reserva de hoy es en '+sedeN(rs[0].sede||'iz').n+', no en '+sedeN(sedeId).n+'.'};
+    return{ok:false,c,t:'Sin reserva hoy'+(sedeId?' en '+sedeN(sedeId).n:'')+'. Sin reserva no hay servicio.'+(acceso(c)?' Puede reservar desde la app.':' Además no tiene clases activas.')}}
+  if(r.estado==='asistio')return{ok:true,ya:true,c,r,t:'Ya estaba registrada la asistencia'+(r.hora?' a las '+r.hora:'')+'.'};
+  const[a,b]=slotMin(r.slot),n=new Date(),m=n.getHours()*60+n.getMinutes();
+  if(!force&&(m<a-30||m>=b))return{ok:false,fuera:true,c,r,t:m<a-30?'Todavía es temprano: la clase de '+SLOTS[r.slot]+' empieza a las '+hmTxt(a)+'. Se puede registrar desde 30 min antes.':'La clase de '+SLOTS[r.slot]+' ya terminó.'};
+  r.estado='asistio';r.via=via;r.hora=hhmm(n);save();track('asistencia',{via});renderAll();
+  return{ok:true,c,r,t:'Asistencia registrada.'}}
+let scanStream=null,scanMode='coach',scanLast=0,scanBusy=false,scanDet=null,jsqrP=null,pendIn=null;
+function loadJsQR(){if(window.jsQR)return Promise.resolve();return jsqrP||(jsqrP=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='../img/jsqr.js';sc.onload=ok;sc.onerror=no;document.head.append(sc)}))}
+function scanStop(){try{cancelAnimationFrame(scanLast.raf)}catch(_){}if(scanStream){scanStream.getTracks().forEach(t=>t.stop());scanStream=null}}
+function closeScan(){scanStop();$('#scan').hidden=true;document.body.style.overflow=''}
+async function openScan(mode){
+  scanMode=mode;scanBusy=false;$('#scan').hidden=false;document.body.style.overflow='hidden';$('#scanRes').hidden=true;$('#scanCam').hidden=false;
+  $('#scanT').textContent=mode==='coach'?'Escanear acceso':'Registrar mi asistencia';
+  $('#scanH').textContent=mode==='coach'?'Apunta al «Mi pase QR» del alumno':'Apunta al QR que está en la sede';
+  $('#scanMan').hidden=mode!=='coach';$('#scanSt').textContent='Abriendo cámara…';
+  try{
+    scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
+    const v=$('#scanV');v.srcObject=scanStream;await v.play();$('#scanSt').textContent='';
+    scanDet=null;if('BarcodeDetector' in window){try{scanDet=new BarcodeDetector({formats:['qr_code']})}catch(_){}}
+    if(!scanDet)await loadJsQR();
+    scanTick()
+  }catch(e){$('#scanSt').textContent=mode==='coach'?'No pude abrir la cámara. Permite el acceso o escribe el código del alumno.':'No pude abrir la cámara. Escanea el QR de la sede con la cámara normal de tu celular.'}}
+async function scanTick(){
+  if(!scanStream)return;const v=$('#scanV'),now=performance.now();
+  if(!scanBusy&&v.readyState>=2&&now-(scanLast.t||0)>160){
+    scanLast={t:now};scanBusy=true;let t=null;
+    try{
+      if(scanDet){const r=await scanDet.detect(v);if(r&&r[0])t=r[0].rawValue}
+      else if(window.jsQR&&v.videoWidth){const cv=$('#scanC'),k=Math.min(1,640/v.videoWidth);cv.width=Math.round(v.videoWidth*k);cv.height=Math.round(v.videoHeight*k);const x=cv.getContext('2d',{willReadFrequently:true});x.drawImage(v,0,0,cv.width,cv.height);const im=x.getImageData(0,0,cv.width,cv.height),q=jsQR(im.data,im.width,im.height,{inversionAttempts:'dontInvert'});if(q)t=q.data}
+    }catch(_){}
+    scanBusy=false;if(t){scanStop();return onScanText(t)}}
+  scanLast.raf=requestAnimationFrame(scanTick)}
+function showRes(o){
+  const ov=$('#scan');ov.hidden=false;document.body.style.overflow='hidden';$('#scanCam').hidden=true;$('#scanT').textContent=scanMode==='coach'?'Escanear acceso':'Registrar mi asistencia';
+  const kind=o.ok?(o.ya?'ya':'ok'):(o.fuera?'wait':'no'),ic={ok:'✓',ya:'✓',wait:'!',no:'✕'}[kind];
+  const sub=o.r?`<small>${SLOTS[o.r.slot]} · ${sedeN(o.r.sede||'iz').n}</small>`:'';
+  const btns=scanMode==='coach'?`${o.fuera&&o.c?`<button class="btn" type="button" data-scanforce="${o.c.id}">Marcar igual</button>`:''}<button class="btn-go" type="button" data-scanagain><span>Escanear otro</span><i>${ico('arw')}</i></button><button class="btn btn--ghost" type="button" data-scanx>Cerrar</button>`:`<button class="btn-go" type="button" data-scanx><span>Listo</span><i>${ico('arw')}</i></button>`;
+  $('#scanRes').innerHTML=`<div class="sr ${kind}"><span class="sri">${ic}</span>${o.c?`<h3>${esc(o.c.nombre)}</h3>`:''}<b class="srt">${o.ok?(o.ya?'Ya estabas marcado/a':'¡Asistencia registrada!'):(o.fuera?'Fuera de horario':'No se pudo registrar')}</b><p>${esc(o.t)}</p>${sub}<div class="srb">${btns}</div></div>`;
+  $('#scanRes').hidden=false}
+function onScanText(t){
+  t=String(t).trim();
+  if(scanMode==='coach'){
+    const m=t.match(/SF-C(\d+)/i);if(!m)return showRes({ok:false,t:'Ese QR no es el pase de un alumno de Street FIT.'});
+    const c=C('c'+m[1]);if(!c)return showRes({ok:false,t:'Ese alumno no está en esta lista.'});
+    return showRes(checkin(c.id,SEDE==='all'?null:SEDE,'coach',false))}
+  const m=t.match(/[?&]in=(iz|apc)\b/i)||t.match(/sf-sede:(iz|apc)/i);
+  if(!m)return showRes({ok:false,t:'Ese QR no es el de la sede de Street FIT.'});
+  return procesaIn(m[1].toLowerCase())}
+function procesaIn(sede){
+  scanMode='sede';
+  if(!cur||!C(cur))return showRes({ok:false,t:'Primero ingresa a tu cuenta con tu celular y vuelve a escanear.'});
+  return showRes(checkin(cur,sede,'sede',false))}
+function runIn(){if(!pendIn)return;if(!cur||!C(cur)){toast('Ingresa con tu celular para registrar tu asistencia.',3600);return}const q=pendIn;pendIn=null;procesaIn(q)}
+function renderAsist(){const e=$('#asist');if(!e)return;const hoy=iso(new Date()),L=S.reservas.filter(r=>r.fecha===hoy&&r.estado==='asistio').sort((a,b)=>(b.hora||'').localeCompare(a.hora||''));
+  e.innerHTML=`<div class="dhead"><div><h2 class="h2s" style="margin:0">Asistencia por QR</h2><p class="sub2">Solo se marca asistencia a quien tiene reserva ese día. Dos formas de hacerlo.</p></div></div>
+  <div class="ac2"><div class="ac"><span class="pm-ic">${QRI}</span><h3>El coach escanea al alumno</h3><p>El alumno abre «Mi pase QR» en su app y el coach lo escanea desde aquí. Se marca en la sede que tengas elegida.</p><button class="btn-go" type="button" data-scancoach><span>Escanear acceso</span><i>${ico('arw')}</i></button></div>
+  <div class="ac"><span class="pm-ic">${QRI}</span><h3>El alumno escanea la sede</h3><p>Imprime el cartel de cada sede y pégalo en la entrada. El alumno lo escanea desde su app y queda marcado. Solo funciona en el horario de su clase.</p><div class="sqs">${SEDES.map(x=>`<div class="sq"><img src="../img/qr-sede-${x.id}.svg" alt="QR de la sede ${esc(x.n)}" width="120" height="120"><b>${esc(x.n)}</b><div class="sqb"><button class="btn btn--ghost btn--sm" type="button" data-print="${x.id}">Imprimir cartel</button><a class="btn btn--ghost btn--sm" href="../img/qr-sede-${x.id}.svg" download="qr-streetfit-${x.id}.svg">Descargar</a></div></div>`).join('')}</div></div></div>
+  <h3 class="tag" style="margin:1.4rem 0 .5rem">Asistencias de hoy · ${L.length}</h3><div class="hl">${L.length?L.map(r=>`<div class="it"><span><b>${esc((C(r.cid)||{nombre:'—'}).nombre)}</b><small>${SLOTS[r.slot]} · ${sedeN(r.sede||'iz').n}</small></span><span class="pill" data-s="ok">${r.hora||''} · ${r.via==='sede'?'QR sede':r.via==='coach'?'Coach':'Manual'}</span></div>`).join(''):'<p class="muted">Aún no hay asistencias registradas hoy.</p>'}</div>`}
+function imprimirCartel(id){const x=sedeN(id);$('#cartel').innerHTML=`<div class="ct"><img src="../img/logo.jpg" alt="" width="110" height="110"><h1>Marca tu asistencia</h1><p>Abre la app de Street FIT, toca «Registrar mi asistencia» y escanea este código.</p><img class="ctq" src="../img/qr-sede-${id}.svg" alt="" width="420" height="420"><h2>${esc(x.n)}</h2><small>Solo con reserva · streetfitec.github.io</small></div>`;setTimeout(()=>window.print(),250)}
+function renderAll(){applyPlanes();renderPlanes();renderLive();renderWho();renderPortal();renderPanel();renderAsist();renderHero();if(SEDE==='all'){const ph=t=>`<div class="dhead"><div><h2 class="h2s" style="margin:0">${t}</h2><p class="sub2">Esto se edita por sede. Elige una sede para continuar.</p></div></div><div class="sedes pn" style="margin-top:1rem">${SEDES.map(x=>`<button type="button" data-sede="${x.id}">${x.n}</button>`).join('')}</div>`;const h=$('#horarios'),e=$('#equipo'),a=$('#asignar');if(h)h.innerHTML=ph('Control de horarios');if(e)e.innerHTML=ph('Tu equipo');if(a)a.innerHTML=''}}
 function vbar(v){const b=$('#vbar');if(!b)return;if(v==='cliente'){b.hidden=false;b.className='vbar c';b.innerHTML='<b>PANTALLA DEL CLIENTE</b> · lo que ve cada socio en su celular'}else if(v==='panel'){b.hidden=false;b.className='vbar d';b.innerHTML='<b>PANTALLA DEL DUEÑO Y STAFF</b> · desde aquí se controla el gimnasio'}else b.hidden=true}
 
 /* ---- Eventos ---- */
@@ -1106,6 +1227,12 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t
   if(d.res!==undefined){selC=null;if(reservar(cur,dCli,+d.res))toast('¡Reservado! Tu entrenador ya sabe que vienes.');else renderAll();return}
   if(d.cancel)return cancelar(+d.cancel);
   if(d.role){role=d.role;return renderAll()}
+  if(d.scancoach!==undefined)return openScan('coach');
+  if(d.scansede!==undefined)return openScan('sede');
+  if(d.scanx!==undefined)return closeScan();
+  if(d.scanagain!==undefined)return openScan(scanMode);
+  if(d.scanforce){return showRes(checkin(d.scanforce,SEDE==='all'?null:SEDE,'coach',true))}
+  if(d.print)return imprimirCartel(d.print);
   if(d.pmenu!==undefined){$('#pMenu').hidden=false;document.body.style.overflow='hidden';return}
   if(d.pmclose!==undefined){$('#pMenu').hidden=true;document.body.style.overflow='';return}
   if(d.pt){ptab=d.pt;$('#pMenu').hidden=true;document.body.style.overflow='';renderAll();return scrollTo(0,0)}
@@ -1122,10 +1249,10 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t
   if(d.cpy){try{navigator.clipboard.writeText(d.cpy)}catch(_){}return toast('Copiado')}
   if(d.confirm!==undefined){const c=C(cur),pl=PLANES[regPlan];c.plan=regPlan;c.pago='revision';S.pagos.push({id:++S.pid,cid:cur,plan:regPlan,monto:pl.p,metodo:regMet,estado:'por validar',fecha:iso(new Date())});lastPago=S.pid;save();track('pago_enviado',{met:regMet});cstage='app';ctab='reservar';compName='';renderAll();return toast(regMet==='Transferencia'?'Comprobante enviado. Llegó al panel del dueño.':'Listo. Pasa por recepción y te activan.',3200)}
   if(d.login!==undefined){setCur(null);cstage='app';renderAll();return toast('Cerraste sesión.')}
-  if(d.lgin!==undefined){const v=(($('#lgCel')||{}).value||'').trim(),c=S.clientes.find(x=>x.cel&&x.cel===v);if(!c){$('#lgMsg').innerHTML='<p class="msg no" role="status">No encontramos ese celular. Si eres nuevo, crea tu cuenta.</p>';return}setCur(c.id);cstage='app';ctab='reservar';track('login');return renderAll()}
+  if(d.lgin!==undefined){const v=(($('#lgCel')||{}).value||'').trim(),c=S.clientes.find(x=>x.cel&&x.cel===v);if(!c){$('#lgMsg').innerHTML='<p class="msg no" role="status">No encontramos ese celular. Si eres nuevo, crea tu cuenta.</p>';return}setCur(c.id);cstage='app';ctab='reservar';track('login');renderAll();setTimeout(runIn,300);return}
   if(d.staff!==undefined){return pedirPin()}
   if(d.pin!==undefined){const v=$('#pinIn').value.trim();if(v&&v===S.cfg.pin.dueno)role='dueno';else if(v&&v===S.cfg.pin.staff)role='entrenador';else{$('#pinMsg').textContent='PIN incorrecto.';return}try{$('#dPin').close()}catch(_){}ptab='hoy';track('staff_login',{role});return ver('panel')}
-  if(d.exit!==undefined){role=null;$('#pMenu').hidden=true;document.body.style.overflow='';if(PMODE){$$('.view').forEach(e=>e.hidden=true);document.body.classList.remove('pin-on');scrollTo(0,0);return setTimeout(()=>pedirPin(),50)}return ver('cliente')}
+  if(d.exit!==undefined){closeScan();role=null;$('#pMenu').hidden=true;document.body.style.overflow='';if(PMODE){$$('.view').forEach(e=>e.hidden=true);document.body.classList.remove('pin-on');scrollTo(0,0);return setTimeout(()=>pedirPin(),50)}return ver('cliente')}
   if(d.closed!==undefined){const dg=t.closest('dialog');try{dg&&dg.close()}catch(_){}return}
   if(d.fi){return openFicha(d.fi)}
   if(d.fadj){const[i,n]=d.fadj.split('|'),c=C(i);c.clases=Math.max(0,c.clases+(+n));save();track('ajuste_clases');openFicha(i);return renderAll()}
@@ -1164,7 +1291,7 @@ document.addEventListener('input',e=>{if(e.target.id==='bq'){busca=e.target.valu
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='gateIn')puerta();if(e.key==='Enter'&&e.target.id==='pinIn')document.querySelector('[data-pin]').click();if(e.key==='Enter'&&e.target.id==='lgCel')document.querySelector('[data-lgin]').click()});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.asg){const[sl,g]=t.dataset.asg.split(':').map(Number);if(t.value===ASG()[sl][1-g]){toast('Un entrenador no puede atender los dos grupos del mismo horario.',3000);return renderAll()}ASG()[sl][g]=t.value;save();renderAll();toast('Equipo actualizado.')}
   if(t.dataset&&t.dataset.tn){const x=S.cfg.team.find(z=>z.id===t.dataset.tn);if(x&&t.value.trim()){x.nombre=t.value.trim().slice(0,24);save();renderAll()}}});
-document.addEventListener('submit',e=>{const f=e.target;if(f.id==='fReg'){e.preventDefault();const v=Object.fromEntries(new FormData(f));const c=crearCliente(v);setCur(c.id);cstage='plan';track('registro');renderAll();return toast('Cuenta creada. Ahora elige tu plan.')}
+document.addEventListener('submit',e=>{const f=e.target;if(f.id==='scanMan'){e.preventDefault();scanStop();const v=$('#scanIn').value.trim();$('#scanIn').value='';return onScanText(/^\d+$/.test(v)?'SF-C'+v:v)}if(f.id==='fReg'){e.preventDefault();const v=Object.fromEntries(new FormData(f));const c=crearCliente(v);setCur(c.id);cstage='plan';track('registro');renderAll();return toast('Cuenta creada. Ahora elige tu plan.')}
   if(f.id==='fNuevo'){e.preventDefault();const v=Object.fromEntries(new FormData(f)),c=crearCliente({nombre:v.nombre,cel:v.cel});cargar(c.id,v.plan,v.met);try{$('#dNuevo').close()}catch(_){}f.reset();toast('Cliente creado y clases cargadas.')}});
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='fComp'){compName=(t.files[0]||{}).name||'';return renderAll()}
   if(t.dataset&&t.dataset.cfg){const path=t.dataset.cfg.split('.');let o=S.cfg;for(let i=0;i<path.length-1;i++)o=o[path[i]];const k=path[path.length-1];o[k]=t.type==='number'?Math.max(0,+t.value||0):t.value;save();renderAll();toast('Guardado.',1400)}
@@ -1173,6 +1300,7 @@ const CMODE=document.documentElement.dataset.mode==='cuenta';
 function setAcc(on){document.body.classList.toggle('acc',on)}
 function goAcc(){if(!CMODE){location.href='cuenta/';return}setAcc(true);renderAll();scrollTo(0,0)}
 function goHome(){location.href=CMODE?'../':'./'}
+if(CMODE){try{const q=new URLSearchParams(location.search).get('in');if(q==='iz'||q==='apc'){pendIn=q;history.replaceState(null,'',location.pathname)}}catch(_){}setTimeout(runIn,700)}
 if(CMODE){setAcc(true);try{const q=JSON.parse(localStorage.getItem('sf_pend')||'null');localStorage.removeItem('sf_pend');if(q){if(q.plan){regPlan=q.plan;cstage=(cur&&C(cur))?'plan':'reg'}if(q.day&&DIAS.includes(q.day))dCli=q.day}}catch(_){}}
 else if(location.hash==='#cuenta')location.replace('cuenta/');
 const PMODE=document.documentElement.dataset.mode==='panel';
