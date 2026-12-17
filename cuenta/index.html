@@ -578,6 +578,26 @@ html[data-mode=panel] #pSplash p{color:var(--muted);max-width:20rem;margin:0 0 .
 html[data-mode=panel] #v-cliente{display:none!important}
 html[data-mode=panel] body:has(#v-panel:not([hidden])) #pSplash{display:none}
 @media(display-mode:standalone){.pinst{display:none!important}}
+
+/* menú del panel y eliminar entrenador */
+#ptabs.ptabs{display:block;padding:0;background:none;border:0;box-shadow:none;width:100%;border-radius:0}
+.pm-btn{width:100%;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.9rem;text-align:left;padding:.7rem .9rem;border-radius:20px;border:1px solid var(--line);background:#fff;box-shadow:var(--sh);cursor:pointer;font-family:var(--f);color:var(--text)}
+.pm-btn .pm-t small{display:block;font:700 .62rem var(--f);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}.pm-btn .pm-t b{font:400 1.5rem/1.1 var(--fh);text-transform:uppercase}
+.pm-more{font:800 .7rem var(--f);letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--brand);padding:.5rem .9rem;border-radius:99px}
+.pm-ic{display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:14px;background:#E7F4FB}.pm-ic svg{width:1.4rem;height:1.4rem;fill:none;stroke:var(--brand-d);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pm{position:fixed;inset:0;z-index:120;background:rgba(4,18,26,.55);backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center}.pm[hidden]{display:none}
+.pm-sheet{width:100%;max-width:34rem;max-height:88vh;overflow:auto;background:#F3F8FB;border-radius:28px 28px 0 0;padding:1rem 1rem calc(1.2rem + env(safe-area-inset-bottom));animation:pmup .22s ease-out}
+@keyframes pmup{from{transform:translateY(40px);opacity:0}}
+.pm-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem}.pm-h b{font:400 1.6rem var(--fh);text-transform:uppercase}
+.pm-x{width:2.4rem;height:2.4rem;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:1.4rem;line-height:1;cursor:pointer}
+.pm-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.pm-i{display:grid;gap:.6rem;justify-items:start;text-align:left;padding:1rem;border-radius:20px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-family:var(--f);color:var(--text)}
+.pm-i b{font:700 1rem var(--f)}
+.pm-i[aria-current=true]{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 12px 26px -14px rgba(11,110,156,.9)}.pm-i[aria-current=true] .pm-ic{background:rgba(255,255,255,.22)}.pm-i[aria-current=true] .pm-ic svg{stroke:#fff}
+.tc{position:relative}
+.tdel{position:absolute;top:.5rem;right:.5rem;width:2rem;height:2rem;border-radius:50%;border:1px solid var(--line);background:#fff;color:#B91C1C;font-size:1.3rem;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+.tdel:hover{background:#FEE2E2}
+.tc .tn{padding-right:2.2rem}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -674,6 +694,7 @@ html[data-mode=panel] body:has(#v-panel:not([hidden])) #pSplash{display:none}
   </div>
 
 <!-- ========== PANEL ========== -->
+<div id="pMenu" class="pm" hidden></div>
 <div id="pSplash"><img src="../img/logo.jpg" alt="Street FIT" width="96" height="96"><h1>Panel</h1><p>Solo para el dueño y el equipo de Street FIT.</p><button class="btn-go" type="button" data-staff><span>Ingresar con PIN</span><i><svg class="ic"><use href="#i-arw"/></svg></i></button><button class="btn btn--ghost pinst" type="button" data-inst>Instalar app en mi celular</button></div>
 <div class="view" id="v-panel" hidden><main class="wrap app">
   <header style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between">
@@ -903,10 +924,13 @@ const lvl=(n,s)=>{if(!abierto(s))return 0;const r=n/capOf(s);return r>=1?5:r>=.9
 const stg=(n,s)=>!abierto(s)?['Cerrado','lo']:n>=capOf(s)?['Completo','full']:n/capOf(s)>=.8?['Casi lleno','hi']:n/capOf(s)<=.25?['Baja ocupación','lo']:['Disponible','ok'];
 const dm=f=>f.slice(5).split('-').reverse().join('/');
 const proximas=cid=>S.reservas.filter(r=>r.cid===cid&&r.estado==='reservada'&&r.fecha>=DIAS[0]).sort((a,b)=>a.fecha.localeCompare(b.fecha)||a.slot-b.slot);
+const PIC={menu:'<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',hoy:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>',horarios:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',equipo:'<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 5a3.2 3.2 0 0 1 0 6M18 14c2.2.6 3.5 2.6 3.5 5"/></svg>',clientes:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>',pagos:'<svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19M6.5 15h4"/></svg>',reportes:'<svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',config:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>'};
 const PT=[['hoy','Hoy'],['horarios','Horarios'],['equipo','Equipo'],['clientes','Clientes'],['pagos','Pagos'],['reportes','Reportes'],['config','Configuración']];
 const dl=d=>d<0?`<span class="dl bad">Venció hace ${-d} d</span>`:d===0?'<span class="dl bad">Vence hoy</span>':d<=7?`<span class="dl warn">En ${d} d</span>`:`<span class="dl ok">En ${d} d</span>`;
 function renderPT(){const own=role==='dueno',al=own?PT:PT.filter(p=>p[0]==='hoy'||p[0]==='clientes');if(!al.find(p=>p[0]===ptab))ptab='hoy';
-  $('#ptabs').innerHTML=al.map(p=>`<button type="button" role="tab" data-pt="${p[0]}" aria-selected="${p[0]===ptab}">${p[1]}</button>`).join('');
+  const cur_=al.find(p=>p[0]===ptab)||al[0];
+  $('#ptabs').innerHTML=`<button type="button" class="pm-btn" data-pmenu aria-haspopup="dialog"><span class="pm-ic">${PIC.menu}</span><span class="pm-t"><small>Sección</small><b>${cur_[1]}</b></span><span class="pm-more">Menú</span></button>`;
+  $('#pMenu').innerHTML=`<div class="pm-sheet" role="dialog" aria-label="Menú del panel"><div class="pm-h"><b>Menú</b><button type="button" class="pm-x" data-pmclose aria-label="Cerrar">×</button></div><div class="pm-g">${al.map(p=>`<button type="button" class="pm-i" data-pt="${p[0]}" aria-current="${p[0]===ptab}"><span class="pm-ic">${PIC[p[0]]||''}</span><b>${p[1]}</b></button>`).join('')}</div></div>`;
   $$('.pview').forEach(e=>e.hidden=e.dataset.ptab!==ptab)}
 function renderPanel(){const own=role==='dueno',dp=dparts(dPan);{const e=$('#pSede');if(e)e.innerHTML=sedeBar('pn')}
   {const rt=$('#roleTag');if(rt)rt.textContent=role==='dueno'?'Dueño':'Staff'}
@@ -966,7 +990,7 @@ function renderHorarios(){const dp=dparts(dPan);
    <li><span class="i2">◎</span><span><b>Cupos libres esta semana:</b> ${libres} de ${totc}.</span></li><li><span class="i2">☀</span><span><b>Día más lleno:</b> ${dparts(dtot[0].f).l} (${dtot[0].n} reservas).</span></li></ul>`}
 function renderEquipo(){const T=S.cfg.team,A=ASG(),cnt=id=>A.reduce((a,p,s)=>a+(abierto(s)?p.filter(x=>x===id).length:0),0);
   $('#equipo').innerHTML=`<div class="dhead"><div><h2 class="h2s" style="margin:0">Tu equipo</h2><p class="sub2">Cambia el nombre tocando el campo. Cada entrenador atiende un grupo por horario.</p></div><div class="acts"><button class="btn btn--ghost btn--sm" type="button" data-addt>Agregar entrenador</button></div></div>
-  <div class="tcs">${T.map(t=>{const n=cnt(t.id),sl=SLOTS.filter((x,s)=>abierto(s)&&A[s].includes(t.id));return`<div class="tc"><span class="av big" style="--c:${avc(t.id)}">${ini(t.nombre)}</span><div style="min-width:0;flex:1"><label class="sr-only" for="tn-${t.id}">Nombre del entrenador</label><input class="tn" id="tn-${t.id}" data-tn="${t.id}" value="${esc(t.nombre)}" maxlength="24"><small>${n} grupos al día · ${n*DIAS.length} a la semana</small><div class="pr">${sl.length?sl.map(x=>`<span>${x}</span>`).join(''):'<span style="background:var(--surface2);color:var(--muted)">Sin horarios</span>'}</div>${n>=6?'<span class="warnb" style="margin:.4rem 0 0">Carga alta</span>':''}</div></div>`}).join('')}</div>`;
+  <div class="tcs">${T.map(t=>{const n=cnt(t.id),sl=SLOTS.filter((x,s)=>abierto(s)&&A[s].includes(t.id));return`<div class="tc"><button class="tdel" type="button" data-delt="${t.id}" aria-label="Eliminar a ${esc(t.nombre)}">×</button><span class="av big" style="--c:${avc(t.id)}">${ini(t.nombre)}</span><div style="min-width:0;flex:1"><label class="sr-only" for="tn-${t.id}">Nombre del entrenador</label><input class="tn" id="tn-${t.id}" data-tn="${t.id}" value="${esc(t.nombre)}" maxlength="24"><small>${n} grupos al día · ${n*DIAS.length} a la semana</small><div class="pr">${sl.length?sl.map(x=>`<span>${x}</span>`).join(''):'<span style="background:var(--surface2);color:var(--muted)">Sin horarios</span>'}</div>${n>=6?'<span class="warnb" style="margin:.4rem 0 0">Carga alta</span>':''}</div></div>`}).join('')}</div>`;
   $('#asignar').innerHTML=`<h2 class="h2s" style="margin:0">Quién atiende cada grupo</h2><p class="sub2">Cada horario tiene dos grupos (A y B). Elige el entrenador de cada uno. El panel del staff lo muestra en la lista.</p><div class="asg">${SLOTS.map((t,s)=>{const tt=t.split(' '),half=Math.ceil(capOf(s)/2),opt=g=>T.map(x=>`<option value="${x.id}" ${A[s][g]===x.id?'selected':''}>${esc(x.nombre)}</option>`).join('');
     return`<div class="asr"><div class="ht">${tt[0]}<sup>${tt[1]}</sup></div><label>Grupo A<select data-asg="${s}:0" aria-label="Grupo A de ${t}">${opt(0)}</select></label><label>Grupo B<select data-asg="${s}:1" aria-label="Grupo B de ${t}">${opt(1)}</select></label>${abierto(s)?(half>5?`<div class="nt"><span class="warnb">Cada grupo atiende hasta ${half}: lo sugerido es máx. 5 por entrenador</span></div>`:''):'<div class="nt muted">Horario cerrado</div>'}</div>`}).join('')}</div>`}
 function renderPagos(){const pv=S.pagos.filter(p=>p.estado==='por validar'),mes=iso(new Date()).slice(0,7),ap=S.pagos.filter(p=>p.estado==='aprobado'&&p.fecha.startsWith(mes)),por={};ap.forEach(p=>por[p.metodo]=(por[p.metodo]||0)+p.monto);
@@ -1020,7 +1044,9 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t
   if(d.res!==undefined){selC=null;if(reservar(cur,dCli,+d.res))toast('¡Reservado! Tu entrenador ya sabe que vienes.');else renderAll();return}
   if(d.cancel)return cancelar(+d.cancel);
   if(d.role){role=d.role;return renderAll()}
-  if(d.pt){ptab=d.pt;return renderAll()}
+  if(d.pmenu!==undefined){$('#pMenu').hidden=false;document.body.style.overflow='hidden';return}
+  if(d.pmclose!==undefined){$('#pMenu').hidden=true;document.body.style.overflow='';return}
+  if(d.pt){ptab=d.pt;$('#pMenu').hidden=true;document.body.style.overflow='';renderAll();return scrollTo(0,0)}
   if(d.pgt){planTab=d.pgt;return renderAll()}
   if(d.sede){selC=null;SEDE=d.sede;try{localStorage.setItem('sf_sede',SEDE)}catch(_){}return renderAll()}
   if(d.lvd!==undefined){lvDay=+d.lvd;return renderLive()}
@@ -1037,7 +1063,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t
   if(d.lgin!==undefined){const v=(($('#lgCel')||{}).value||'').trim(),c=S.clientes.find(x=>x.cel&&x.cel===v);if(!c){$('#lgMsg').innerHTML='<p class="msg no" role="status">No encontramos ese celular. Si eres nuevo, crea tu cuenta.</p>';return}setCur(c.id);cstage='app';ctab='reservar';track('login');return renderAll()}
   if(d.staff!==undefined){return pedirPin()}
   if(d.pin!==undefined){const v=$('#pinIn').value.trim();if(v&&v===S.cfg.pin.dueno)role='dueno';else if(v&&v===S.cfg.pin.staff)role='entrenador';else{$('#pinMsg').textContent='PIN incorrecto.';return}try{$('#dPin').close()}catch(_){}ptab='hoy';track('staff_login',{role});return ver('panel')}
-  if(d.exit!==undefined){role=null;if(PMODE){$$('.view').forEach(e=>e.hidden=true);document.body.classList.remove('pin-on');scrollTo(0,0);return setTimeout(()=>pedirPin(),50)}return ver('cliente')}
+  if(d.exit!==undefined){role=null;$('#pMenu').hidden=true;document.body.style.overflow='';if(PMODE){$$('.view').forEach(e=>e.hidden=true);document.body.classList.remove('pin-on');scrollTo(0,0);return setTimeout(()=>pedirPin(),50)}return ver('cliente')}
   if(d.closed!==undefined){const dg=t.closest('dialog');try{dg&&dg.close()}catch(_){}return}
   if(d.fi){return openFicha(d.fi)}
   if(d.fadj){const[i,n]=d.fadj.split('|'),c=C(i);c.clases=Math.max(0,c.clases+(+n));save();track('ajuste_clases');openFicha(i);return renderAll()}
@@ -1051,7 +1077,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t
   if(d.inst!==undefined)return instalar();
   if(d.hon!==undefined)return togSlot(+d.hon);
   if(d.hcap!==undefined)return chCap(+d.hcap,+d.d);
-  if(d.addt!==undefined){const n=S.cfg.team.length+1;S.cfg.team.push({id:'t'+n,nombre:'Entrenador '+n});save();toast('Entrenador agregado. Cambia su nombre y asígnalo.');return renderAll()}
+  if(d.delt){const T=S.cfg.team,t=T.find(x=>x.id===d.delt);if(!t)return;if(T.length<=2)return toast('Debe haber al menos 2 entrenadores: cada horario tiene 2 grupos.',3400);if(!confirm('¿Eliminar a '+t.nombre+'? Sus grupos pasarán a otro entrenador y luego puedes reasignarlos.'))return;S.cfg.team=T.filter(x=>x.id!==t.id);Object.values(S.cfg.sedes).forEach(sd=>sd.asg.forEach(par=>{[0,1].forEach(g=>{if(par[g]===t.id){const o=par[1-g];par[g]=S.cfg.team.find(x=>x.id!==o).id}})}));save();toast(t.nombre+' eliminado.');return renderAll()}
+  if(d.addt!==undefined){const n=Math.max(0,...S.cfg.team.map(x=>parseInt(x.id.slice(1),10)||0))+1;S.cfg.team.push({id:'t'+n,nombre:'Entrenador '+(S.cfg.team.length+1)});save();toast('Entrenador agregado. Cambia su nombre y asígnalo.');return renderAll()}
   if(d.vf){vf=d.vf;return renderAll()}
   if(d.qr)return openQR(d.qr,t.closest('#v-panel')?'panel':'cliente');
   if(d.scan)return escanear(d.scan);
