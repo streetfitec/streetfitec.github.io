@@ -695,7 +695,7 @@ const QR=["/jP8FhBuhLt0hduprsEJB/qv4AwAqmiWIqlJzcFo+93xcwBxK/iiUEhLuuqt0KuurcsEe
 const HOY=new Date();HOY.setHours(12,0,0,0);
 /* ---- Reglas ---- */
 const SEDES=[{id:'iz',n:'Izamba',s:'Izamba'},{id:'apc',n:'Ambato Padel Center',s:'APC'}];let SEDE='iz';try{const q=localStorage.getItem('sf_sede');if(SEDES.some(x=>x.id===q))SEDE=q}catch(_){}
-const SLS=()=>S.cfg.sedes[SEDE].slots,ASG=()=>S.cfg.sedes[SEDE].asg,sedeN=id=>(SEDES.find(x=>x.id===id)||SEDES[0]),slL=r=>slL(r)+' · '+sedeN(r.sede||'iz').s;
+const SLS=()=>S.cfg.sedes[SEDE].slots,ASG=()=>S.cfg.sedes[SEDE].asg,sedeN=id=>(SEDES.find(x=>x.id===id)||SEDES[0]),slL=r=>SLOTS[r.slot]+' · '+sedeN(r.sede||'iz').s;
 function migrar(){if(!S.cfg.sedes){S.cfg.sedes={iz:{slots:S.cfg.slots,asg:S.cfg.asg},apc:{slots:SLOTS.map(()=>({on:true,cap:10})),asg:JSON.parse(JSON.stringify(S.cfg.asg))}};delete S.cfg.slots;delete S.cfg.asg}S.reservas.forEach(r=>{if(!r.sede)r.sede='iz'})}
 migrar();
 function sedeBar(cls){return`<div class="sedes ${cls||''}" role="group" aria-label="Sede">${SEDES.map(x=>`<button type="button" data-sede="${x.id}" aria-pressed="${x.id===SEDE}"><svg class="ic"><use href="#i-pin"/></svg>${x.n}</button>`).join('')}</div>`}
