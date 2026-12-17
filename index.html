@@ -618,6 +618,35 @@ html[data-mode=panel] body:has(#v-panel:not([hidden])) #pSplash{display:none}
 .ctabs .pt-i .pm-ic{background:#E7F4FB}.ctabs .pt-i[aria-selected=true] .pm-ic{background:rgba(255,255,255,.25)}
 .ctabs .pt-i b{font-size:.74rem}
 @media(min-width:760px){.ctabs.pt-g{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* pase wow + mis clases */
+.me{position:relative;overflow:hidden;isolation:isolate;gap:1.1rem;padding:1.3rem 1.2rem 1.3rem!important;border-radius:28px!important;border:3px solid #04121A!important;color:#fff;background:linear-gradient(155deg,#2BB3EC 0%,#1AA3DD 38%,#0B6E9C 100%)!important;box-shadow:7px 7px 0 #04121A}
+.me::before{content:"";position:absolute;z-index:-1;width:130%;aspect-ratio:900/435;right:-35%;top:-6%;background:url(img/brush1-w.png) center/100% 100% no-repeat;opacity:.22;transform:rotate(-14deg)}
+.me::after{content:"";position:absolute;z-index:-1;width:62%;aspect-ratio:600/659;left:-22%;bottom:-18%;background:url(img/splat-w.png) center/100% 100% no-repeat;opacity:.18}
+.pass-t{display:flex;align-items:center;gap:.5rem;font:800 .66rem var(--f);letter-spacing:.2em;text-transform:uppercase;color:#fff}
+.pass-t i{width:.55rem;height:.55rem;border-radius:50%;background:#04121A;box-shadow:0 0 0 3px rgba(255,255,255,.55)}
+.me .id{gap:1rem}
+.me .tag{color:rgba(255,255,255,.85)!important}
+.me h3{color:#fff;font:400 2.1rem/1 var(--fh);text-transform:uppercase;text-shadow:2px 2px 0 rgba(4,18,26,.35)}
+.me .muted,.me .bal2 .muted{color:rgba(255,255,255,.88)!important}
+.me .av.big{background:#04121A!important;color:#fff;border:3px solid #fff;box-shadow:3px 3px 0 rgba(4,18,26,.6)}
+.me .pring{width:92px;height:92px;background:conic-gradient(#fff calc(var(--p)*1%),rgba(255,255,255,.28) 0)}
+.me .pring::before{background:#04121A;inset:9px}.me .pring b{color:#fff;font-size:2.3rem}
+.me .bal2 .tag{font-weight:800}
+.me .pill{background:#fff!important;color:#04121A!important;border:2px solid #04121A;font-weight:800}
+.me .pill[data-s=ok]::before{background:#1DB954}
+.qrbig2{background:#fff!important;border:3px solid #04121A!important;border-radius:22px!important;box-shadow:5px 5px 0 #04121A!important;transition:transform .15s,box-shadow .15s}
+.qrbig2:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #04121A!important}
+.qrbig2 .qq{border:2px solid #04121A!important;border-radius:14px!important}
+.qrbig2 b{color:#04121A}
+.qrbig2 em{color:#0B6E9C}
+/* mis clases */
+.mcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;padding:.2rem .3rem .5rem 0}
+.mc{display:grid;gap:.35rem;align-content:space-between;justify-items:start;padding:.9rem .8rem;min-height:7rem;border-radius:20px;background:#fff;border:2.5px solid #04121A;box-shadow:4px 4px 0 #04121A}
+.mc b{font:400 2.5rem/1 var(--fh);color:#04121A}
+.mc span{font:700 .72rem/1.25 var(--f);color:#4B5E6A;text-transform:uppercase;letter-spacing:.06em}
+.mc.a{background:var(--brand);color:#fff}.mc.a b{color:#fff}.mc.a span{color:rgba(255,255,255,.92)}
+.me{margin-bottom:.6rem!important}.mc span{letter-spacing:.04em;font-size:.68rem}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -865,7 +894,7 @@ function pPago(){const b=S.cfg.banco,pl=PLANES[regPlan];
 function pLogin(){return`<div class="flow"><h3>Ingresa a tu cuenta</h3><p class="muted">Escribe el celular con el que te registraste.</p><label>Celular<input id="lgCel" inputmode="tel" maxlength="10" placeholder="09XXXXXXXX" autocomplete="tel"></label><div id="lgMsg"></div><div class="row"><button class="btn-go" type="button" data-lgin><span>Ingresar</span><i>${ico('arw')}</i></button></div><p class="muted" style="font-size:.9rem">¿Primera vez? <button class="lnk" type="button" data-cs="reg">Crear mi cuenta</button></p></div>`}
 function renderPortal(){if(cstage!=='reg'&&!(cur&&C(cur))){cur=null;animRings=false;return $('#portal').innerHTML=pLogin()}if(cstage==='reg'){animRings=false;return $('#portal').innerHTML=pReg()}if(cstage==='plan'){animRings=false;return $('#portal').innerHTML=pPlan()}if(cstage==='pago'){animRings=false;return $('#portal').innerHTML=pPago()}
   const c=C(cur),ok=acceso(c),tot=PLANES[c.plan].c,pr=Math.min(100,Math.round(c.clases/tot*100)),v=new Date(c.vence+'T12:00'),vt=v.getDate()+' '+v.toLocaleDateString('es-EC',{month:'short'}).replace('.',''),st=ok?'ok':c.congelado?'sin':c.pago==='revision'?'revision':'sin';
-  let h=`<div class="me"><div class="id"><span class="av big" style="--c:${avc(c.id)}">${ini(c.nombre)}</span><div><p class="tag">Hola</p><h3>${esc(c.nombre)}</h3><p class="muted">${c.pago==='ok'||c.clases?pname(c.plan)+' · vence '+vt:'Sin plan activo'}</p></div></div>
+  let h=`<div class="me"><span class="pass-t"><i></i>Pase Street FIT</span><div class="id"><span class="av big" style="--c:${avc(c.id)}">${ini(c.nombre)}</span><div><p class="tag">Hola</p><h3>${esc(c.nombre)}</h3><p class="muted">${c.pago==='ok'||c.clases?pname(c.plan)+' · vence '+vt:'Sin plan activo'}</p></div></div>
   <div class="bal2"><div class="pring" style="--p:${pr}" aria-label="${c.clases} clases disponibles"><b>${c.clases}</b></div><div><span class="tag">Clases disponibles</span><br><span class="pill" data-s="${st}">${ok?'Acceso activo':c.congelado?'Plan congelado':c.pago==='revision'?'Pago en revisión':c.pago==='ok'?'Sin clases':'Sin acceso'}</span></div></div>
   <button class="qrbig2 ${ok?'':'off'}" type="button" data-qr="${c.id}"><span class="qq">${qrSvg(c.id,150)}</span><span class="qt"><b>Mi pase QR</b><small>${ok?'Muéstralo en la puerta para entrar':'Se activa cuando tengas un plan'}</small><em>Toca para ampliar</em></span></button></div>`;
   h+=`<div class="ctabs pt-g" role="tablist" aria-label="Mi cuenta">${[['reservar','Reservar',PIC.hoy],['clases','Mis clases',CIC.clases],['pagos','Pagos',PIC.pagos],['perfil','Perfil',PIC.clientes]].map(t=>`<button type="button" role="tab" class="pt-i" data-ct="${t[0]}" aria-selected="${ctab===t[0]}"><span class="pm-ic">${t[2]}</span><b>${t[1]}</b></button>`).join('')}</div>`;
@@ -889,7 +918,7 @@ function tabRes(c,ok){const mia=delDia(cur,dCli);const fd=dparts(dCli);
   return h}
 const rl={reservada:'Reservada',asistio:'Asististe',falto:'No viniste',cancelada:'Cancelada'};
 function tabClases(c){const mis=S.reservas.filter(r=>r.cid===c.id&&r.estado==='reservada').sort((a,b)=>a.fecha.localeCompare(b.fecha)||a.slot-b.slot),his=S.reservas.filter(r=>r.cid===c.id&&r.estado!=='reservada').sort((a,b)=>b.fecha.localeCompare(a.fecha)||b.slot-a.slot).slice(0,8),d=diasA(c),as=S.reservas.filter(r=>r.cid===c.id&&r.estado==='asistio').length;
-  return`<div class="flow" style="margin-top:1rem"><div class="fich"><div class="stats"><div><b>${c.clases}</b>clases disponibles</div><div><b>${as}</b>asistencias</div><div><b>${d<0?'Venció':d+' d'}</b>${d<0?'renueva tu plan':'para vencer'}</div></div></div>
+  return`<div class="flow" style="margin-top:1rem"><div class="mcs"><div class="mc a"><b>${c.clases}</b><span>Clases<br>libres</span></div><div class="mc"><b>${as}</b><span>Veces<br>que viniste</span></div><div class="mc"><b>${d<0?'—':d}</b><span>${d<0?'Plan<br>vencido':'Días para<br>vencer'}</span></div></div>
   <div><span class="tag">Próximas clases</span><div class="hl" style="margin-top:.5rem">${mis.length?mis.map(r=>{const p=dparts(r.fecha);return`<div class="it"><span><b>${slL(r)}</b><small>${p.l}</small></span><button class="btn btn--ghost btn--sm" type="button" data-cancel="${r.id}">Cancelar</button></div>`}).join(''):'<p class="muted">Sin reservas próximas.</p>'}</div></div>
   <div><span class="tag">Historial</span><div class="hl" style="margin-top:.5rem">${his.length?his.map(r=>`<div class="it"><span><b>${slL(r)}</b><small>${dparts(r.fecha).l}</small></span><span class="pill" data-s="${r.estado==='asistio'?'asistio':r.estado==='falto'?'falto':'sin'}">${rl[r.estado]}</span></div>`).join(''):'<p class="muted">Aún no hay historial.</p>'}</div></div></div>`}
 function tabPagos(c){const ps=S.pagos.filter(p=>p.cid===c.id).sort((a,b)=>b.id-a.id);
