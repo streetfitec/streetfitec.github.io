@@ -609,6 +609,9 @@ html[data-mode=panel] body:has(#v-panel:not([hidden])) #pSplash{display:none}
 #ptabs .pt-i{background:#fff;border:1.5px solid #D5E4EC;border-radius:18px;color:var(--text);padding:.7rem .2rem .6rem;min-height:0;box-shadow:0 8px 20px -16px rgba(11,110,156,.6)}
 #ptabs .pt-i[aria-selected=true]{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 12px 24px -14px rgba(11,110,156,.9)}
 #ptabs .pt-i .pm-ic{background:#E7F4FB}#ptabs .pt-i[aria-selected=true] .pm-ic{background:rgba(255,255,255,.25)}
+
+#pSede{margin-top:.9rem}
+.sedes.pn{max-width:none;grid-auto-columns:1fr}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -711,8 +714,8 @@ html[data-mode=panel] body:has(#v-panel:not([hidden])) #pSplash{display:none}
   <header style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between">
     <div><p class="tag">Panel del equipo</p><h1 style="font-size:clamp(2rem,6vw,3.2rem)">Panel <em class="s">Street FIT</em></h1></div>
     <div class="roles"><span class="pill" data-s="ok" id="roleTag"></span><button class="btn btn--ghost pinst" type="button" data-inst>Instalar app</button><button class="btn btn--ghost" type="button" data-exit>Salir</button></div></header>
-  <div id="pSede"></div>
   <nav class="ptabs" id="ptabs" aria-label="Secciones del panel"></nav>
+  <div id="pSede"></div>
 
   <div class="pview" data-ptab="hoy">
     <div class="card toolbar"><span class="tag">Día</span><div class="days" id="pdays"></div></div>
@@ -803,11 +806,11 @@ const QR=["/jP8FhBuhLt0hduprsEJB/qv4AwAqmiWIqlJzcFo+93xcwBxK/iiUEhLuuqt0KuurcsEe
 const HOY=new Date();HOY.setHours(12,0,0,0);
 /* ---- Reglas ---- */
 const SEDES=[{id:'iz',n:'Izamba',s:'Izamba'},{id:'apc',n:'Ambato Padel Center',s:'APC'}];let SEDE='iz';try{const q=localStorage.getItem('sf_sede');if(SEDES.some(x=>x.id===q))SEDE=q}catch(_){}
-const SLS=()=>S.cfg.sedes[SEDE].slots,ASG=()=>S.cfg.sedes[SEDE].asg,sedeN=id=>(SEDES.find(x=>x.id===id)||SEDES[0]),slL=r=>SLOTS[r.slot]+' · '+sedeN(r.sede||'iz').s;
+const SL1=()=>S.cfg.sedes[SEDE==='all'?'iz':SEDE],SLS=()=>SL1().slots,ASG=()=>SL1().asg,sedeN=id=>(SEDES.find(x=>x.id===id)||SEDES[0]),slL=r=>SLOTS[r.slot]+' · '+sedeN(r.sede||'iz').s;
 function migrar(){if(!S.cfg.sedes){S.cfg.sedes={iz:{slots:S.cfg.slots,asg:S.cfg.asg},apc:{slots:SLOTS.map(()=>({on:true,cap:10})),asg:JSON.parse(JSON.stringify(S.cfg.asg))}};delete S.cfg.slots;delete S.cfg.asg}SEDES.forEach(x=>{if(!S.cfg.sedes[x.id])S.cfg.sedes[x.id]={slots:SLOTS.map(()=>({on:true,cap:10})),asg:JSON.parse(JSON.stringify(S.cfg.sedes.iz.asg))}});S.reservas.forEach(r=>{if(!r.sede)r.sede='iz'})}
 migrar();
-function sedeBar(cls){return`<div class="sedes ${cls||''}" role="group" aria-label="Sede">${SEDES.map(x=>`<button type="button" data-sede="${x.id}" aria-pressed="${x.id===SEDE}" title="${x.n}"><svg class="ic"><use href="#i-pin"/></svg>${x.s}</button>`).join('')}</div>`}
-const capOf=s=>SLS()[s].cap,abierto=s=>SLS()[s].on;
+function sedeBar(cls){return`<div class="sedes ${cls||''}" role="group" aria-label="Sede">${cls==='pn'&&role==='dueno'?`<button type="button" data-sede="all" aria-pressed="${SEDE==='all'}">Todas</button>`:''}${SEDES.map(x=>`<button type="button" data-sede="${x.id}" aria-pressed="${x.id===SEDE}" title="${x.n}"><svg class="ic"><use href="#i-pin"/></svg>${x.s}</button>`).join('')}</div>`}
+const capOf=s=>SEDE==='all'?SEDES.reduce((a,x)=>a+(S.cfg.sedes[x.id].slots[s].on?S.cfg.sedes[x.id].slots[s].cap:0),0):SLS()[s].cap,abierto=s=>SEDE==='all'?SEDES.some(x=>S.cfg.sedes[x.id].slots[s].on):SLS()[s].on;
 const totCap=()=>SLOTS.reduce((a,_,s)=>a+(abierto(s)?capOf(s):0),0);
 const nameT=id=>(S.cfg.team.find(t=>t.id===id)||{nombre:'—'}).nombre;
 const diasA=c=>Math.round((new Date(c.vence+'T12:00')-HOY)/864e5);
@@ -815,7 +818,7 @@ const C=id=>S.clientes.find(c=>c.id===id);
 const acceso=c=>c.pago==='ok'&&c.clases>0&&!c.congelado;
 function applyPlanes(){try{Object.keys(PLANES).forEach(k=>{const x=S.cfg.planes[k];PLANES[k].p=x.p;PLANES[k].c=x.c})}catch(_){}}
 const planesOn=()=>Object.keys(PLANES).filter(k=>S.cfg.planes[k].on);
-const lista=(f,s)=>S.reservas.filter(r=>r.fecha===f&&r.slot===s&&(r.sede||'iz')===SEDE&&r.estado!=='cancelada');
+const lista=(f,s)=>S.reservas.filter(r=>r.fecha===f&&r.slot===s&&(SEDE==='all'||(r.sede||'iz')===SEDE)&&r.estado!=='cancelada');
 const delDia=(cid,f)=>S.reservas.find(r=>r.cid===cid&&r.fecha===f&&r.estado!=='cancelada');
 function reservar(cid,f,s){const c=C(cid);if(!acceso(c)||!abierto(s)||delDia(cid,f)||lista(f,s).length>=capOf(s))return false;
   S.reservas.push({id:++S.rid,cid,fecha:f,slot:s,sede:SEDE,estado:'reservada'});c.clases--;flash={f,s};save();track('reserva',{slot:s});renderAll();return true}
@@ -942,8 +945,8 @@ function renderPT(){const own=role==='dueno',al=own?PT:PT.filter(p=>p[0]==='hoy'
   const SH={config:'Ajustes'};
   $('#ptabs').innerHTML=`<div class="pt-g n${al.length}" role="tablist" aria-label="Secciones del panel">${al.map(p=>`<button type="button" role="tab" class="pt-i" data-pt="${p[0]}" aria-selected="${p[0]===ptab}"><span class="pm-ic">${PIC[p[0]]||''}</span><b>${SH[p[0]]||p[1]}</b></button>`).join('')}</div>`;
   $$('.pview').forEach(e=>e.hidden=e.dataset.ptab!==ptab)}
-function renderPanel(){const own=role==='dueno',dp=dparts(dPan);{const e=$('#pSede');if(e)e.innerHTML=sedeBar('pn')}
-  {const rt=$('#roleTag');if(rt)rt.textContent=role==='dueno'?'Dueño':'Staff'}
+function renderPanel(){const own=role==='dueno',dp=dparts(dPan);if(SEDE==='all'&&!own)SEDE='iz';{const e=$('#pSede');if(e)e.innerHTML=sedeBar('pn')}
+  {const rt=$('#roleTag');if(rt)rt.textContent=role==='dueno'?'Admin':'Staff'}
   $$('[data-owner]').forEach(e=>e.hidden=!own);$('#lock').hidden=own;
   renderPT();
   const E=SLOTS.map((_,s)=>est(dPan,s)),tot=E.reduce((a,x,s)=>a+(abierto(s)?x.n:0),0),as=E.reduce((a,x)=>a+x.as,0),fa=E.reduce((a,x)=>a+x.fa,0),pe=E.reduce((a,x)=>a+x.pe,0),cap=Math.max(1,totCap()),llenos=E.filter((x,s)=>abierto(s)&&x.n>=capOf(s)).length;
@@ -956,8 +959,8 @@ function renderPanel(){const own=role==='dueno',dp=dparts(dPan);{const e=$('#pSe
   $('#agenda').innerHTML=`<h2 class="h2s">Agenda · ${dp.l}</h2>`+SLOTS.map((t,s)=>{const x=E[s],g=stg(x.n,s),tt=t.split(' '),fl=flash&&flash.f===dPan&&flash.s===s,cs=capOf(s);return`<button type="button" class="ag ${fl?'flash':''}" data-ps="${s}" aria-pressed="${s===selSlot}"><span class="t">${tt[0]}<sup>${tt[1]}</sup></span><span class="b"><i class="${barCls(x.n,s)}" style="--w:${Math.min(100,Math.round(x.n/cs*100))}%"></i></span><span class="c">${x.n}<small>/${cs}</small></span><span class="s"><span class="tg ${g[1]}">${g[0]}</span><span>Por llegar ${x.pe}</span><span>✔ ${x.as}</span><span>✘ ${x.fa}</span></span></button>`}).join('');
   const L=lista(dPan,selSlot).sort((a,b)=>a.id-b.id),x=E[selSlot],cs=capOf(selSlot),half=Math.ceil(cs/2),asg=ASG()[selSlot];
   const row=r=>{const c=C(r.cid),low=c.clases===0?'<span class="warnb">Última clase del plan</span>':c.clases===1?'<span class="warnb">Le queda 1 clase</span>':'';return`<li><span class="who2"><span class="av" style="--c:${avc(c.id)}">${ini(c.nombre)}</span><span><b>${esc(c.nombre)}${low}</b><small>${c.clases} clases restantes · ${PLANES[c.plan].n}</small></span></span><span style="display:flex;gap:.4rem;align-items:center;flex-wrap:wrap"><span class="pill" data-s="${r.estado}">${r.estado==='asistio'?'Asistió':r.estado==='falto'?'No vino':'Por llegar'}</span><button class="btn btn--ghost btn--sm" data-qr="${c.id}" type="button" aria-label="Ver QR de ${esc(c.nombre)}">QR</button><button class="btn btn--ghost btn--sm" data-m="asistio" data-id="${r.id}" type="button">Asistió</button><button class="btn btn--ghost btn--sm" data-m="falto" data-id="${r.id}" type="button">No vino</button></span></li>`};
-  let ros='';if(!abierto(selSlot))ros='<li class="muted">Este horario está cerrado. El dueño puede abrirlo en «Horarios».</li>';else if(!L.length)ros='<li class="muted">Nadie reservó este horario todavía.</li>';else{ros=`<li class="g">Grupo A · ${esc(nameT(asg[0]))}</li>`+L.slice(0,half).map(row).join('');if(L.length>half)ros+=`<li class="g">Grupo B · ${esc(nameT(asg[1]))}</li>`+L.slice(half).map(row).join('')}
-  $('#detalle').innerHTML=`<div class="dhead"><div><h2 class="h2s" style="margin:0">${SLOTS[selSlot]} · ${dp.l}</h2><p class="sub2">${!abierto(selSlot)?'Horario cerrado':x.n>=cs?'Horario lleno':'Quedan '+(cs-x.n)+' cupos'} · ${esc(nameT(asg[0]))} y ${esc(nameT(asg[1]))}</p></div><div class="acts"><button class="btn btn--ghost btn--sm" data-allok type="button" ${x.pe?'':'disabled'}>Pasar lista: todos asistieron</button><button class="btn btn--ghost btn--sm" data-copy type="button" ${L.length?'':'disabled'}>Copiar lista</button></div></div>
+  let ros='';if(!abierto(selSlot))ros='<li class="muted">Este horario está cerrado. El dueño puede abrirlo en «Horarios».</li>';else if(!L.length)ros='<li class="muted">Nadie reservó este horario todavía.</li>';else if(SEDE==='all'){ros=SEDES.map(sd=>{const Ls=L.filter(r=>(r.sede||'iz')===sd.id);return Ls.length?`<li class="g">${sd.n} · ${Ls.length}</li>`+Ls.map(row).join(''):''}).join('')}else{ros=`<li class="g">Grupo A · ${esc(nameT(asg[0]))}</li>`+L.slice(0,half).map(row).join('');if(L.length>half)ros+=`<li class="g">Grupo B · ${esc(nameT(asg[1]))}</li>`+L.slice(half).map(row).join('')}
+  $('#detalle').innerHTML=`<div class="dhead"><div><h2 class="h2s" style="margin:0">${SLOTS[selSlot]} · ${dp.l}</h2><p class="sub2">${!abierto(selSlot)?'Horario cerrado':x.n>=cs?'Horario lleno':'Quedan '+(cs-x.n)+' cupos'}${SEDE==='all'?' · todas las sedes':' · '+esc(nameT(asg[0]))+' y '+esc(nameT(asg[1]))}</p></div><div class="acts"><button class="btn btn--ghost btn--sm" data-allok type="button" ${x.pe?'':'disabled'}>Pasar lista: todos asistieron</button><button class="btn btn--ghost btn--sm" data-copy type="button" ${L.length?'':'disabled'}>Copiar lista</button></div></div>
    <div class="chips"><span><b>${x.n}</b> reservaron</span><span><b>${x.pe}</b> por llegar</span><span><b>${x.as}</b> asistieron</span><span><b>${x.fa}</b> no vinieron</span><span><b>${Math.max(0,cs-x.n)}</b> cupos libres</span></div>
    <ul class="roster">${ros}</ul>
    <h3 class="tag" style="margin:1.2rem 0 .5rem">Control de puerta · nombre o código QR</h3><div class="gate"><input id="gateIn" placeholder="Nombre o código (ej.: Ana o SF-C2)" aria-label="Nombre o código de quien llega"><button class="btn btn--sm" id="gateBtn" type="button">Verificar reserva</button></div>${gateMsg?`<p class="msg ${gateMsg.ok?'ok':'no'}" role="status" style="margin-top:.6rem">${esc(gateMsg.t)}</p>`:''}`;
@@ -1025,7 +1028,7 @@ function renderConfig(){const g=S.cfg.gym,b=S.cfg.banco,p=S.cfg.pol,f=(path,labe
   <div class="card"><h3>Reglas de reserva</h3><div class="cfgf">${f('pol.cancel','Cancelar hasta (horas antes)',p.cancel,'number')}${f('pol.vence','El plan dura (días)',p.vence,'number')}${f('pol.aviso','Avisar vencimiento (días antes)',p.aviso,'number')}<label>Máx. reservas por día<input value="${p.maxDia}" disabled></label></div></div>
   <div class="card"><h3>Datos para transferencias</h3><p class="sub2">Los ve el cliente al pagar.</p><div class="cfgf">${f('banco.banco','Banco',b.banco)}${f('banco.tipo','Tipo de cuenta',b.tipo)}${f('banco.num','N.º de cuenta',b.num)}${f('banco.tit','Titular',b.tit)}</div></div>
   <div class="card"><h3>Mensaje de renovación</h3><p class="sub2">Se usa en «Recordar» por WhatsApp. Variables: {nombre} {estado} {vence} {clases}.</p><label><span class="sr-only">Mensaje</span><textarea data-cfg="tpl" rows="3">${esc(S.cfg.tpl)}</textarea></label></div>
-  <div class="card"><h3>PIN de acceso</h3><p class="sub2">Con estos PIN entra el equipo desde «Acceso del equipo». Cámbialos ya.</p><div class="cfgf"><label>PIN del dueño<input data-cfg="pin.dueno" maxlength="8" value="${esc(S.cfg.pin.dueno)}"></label><label>PIN del staff<input data-cfg="pin.staff" maxlength="8" value="${esc(S.cfg.pin.staff)}"></label></div><p class="muted" style="font-size:.8rem;margin-top:.6rem">Mientras la app guarde los datos solo en este dispositivo, este PIN es una protección básica.</p></div>
+  <div class="card"><h3>PIN de acceso</h3><p class="sub2">Con estos PIN entra el equipo desde «Acceso del equipo». Cámbialos ya.</p><div class="cfgf"><label>PIN del admin<input data-cfg="pin.dueno" maxlength="8" value="${esc(S.cfg.pin.dueno)}"></label><label>PIN del staff<input data-cfg="pin.staff" maxlength="8" value="${esc(S.cfg.pin.staff)}"></label></div><p class="muted" style="font-size:.8rem;margin-top:.6rem">Mientras la app guarde los datos solo en este dispositivo, este PIN es una protección básica.</p></div>
   <div class="card"><h3>Permisos del staff</h3><p class="sub2">Qué puede hacer un entrenador además de ver listas.</p><div class="tg2"><span>Ver y validar pagos</span><button class="swb" type="button" role="switch" aria-checked="${S.cfg.perm.pagos}" data-perm="pagos"><i></i><span>${S.cfg.perm.pagos?'Sí':'No'}</span></button></div><div class="tg2"><span>Cargar clases a clientes</span><button class="swb" type="button" role="switch" aria-checked="${S.cfg.perm.cargar}" data-perm="cargar"><i></i><span>${S.cfg.perm.cargar?'Sí':'No'}</span></button></div></div>`}
 function exportCSV(){const rows=[['id','nombre','plan','clases','vence','estado']].concat(S.clientes.map(c=>[c.id,c.nombre,pname(c.plan),c.clases,c.vence,acceso(c)?'activo':c.congelado?'congelado':c.pago==='revision'?'en revision':c.pago==='ok'?'sin clases':'sin acceso'])),t=rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n'),b=new Blob(['\ufeff'+t],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='clientes-streetfit.csv';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);track('csv')}
 function goScreen(sp){const[k,n]=sp.split(':');const go=v=>{ver(v)};
@@ -1038,7 +1041,7 @@ function puerta(){const v=$('#gateIn').value.trim();if(!v)return;
   const m=v.match(/^sf-c(\d+)$/i);let cs;if(m){const c=C('c'+m[1]);cs=c?[c]:[]}else cs=S.clientes.filter(c=>c.nombre.toLowerCase().includes(v.toLowerCase()));
   gateMsg=cs.length?verifica(cs[0]):{ok:false,t:'No está en la lista de clientes. No se atiende.'};
   track('puerta',{ok:gateMsg.ok});renderAll()}
-function renderAll(){applyPlanes();renderPlanes();renderLive();renderWho();renderPortal();renderPanel();renderHero()}
+function renderAll(){applyPlanes();renderPlanes();renderLive();renderWho();renderPortal();renderPanel();renderHero();if(SEDE==='all'){const ph=t=>`<div class="dhead"><div><h2 class="h2s" style="margin:0">${t}</h2><p class="sub2">Esto se edita por sede. Elige una sede para continuar.</p></div></div><div class="sedes pn" style="margin-top:1rem">${SEDES.map(x=>`<button type="button" data-sede="${x.id}">${x.n}</button>`).join('')}</div>`;const h=$('#horarios'),e=$('#equipo'),a=$('#asignar');if(h)h.innerHTML=ph('Control de horarios');if(e)e.innerHTML=ph('Tu equipo');if(a)a.innerHTML=''}}
 function vbar(v){const b=$('#vbar');if(!b)return;if(v==='cliente'){b.hidden=false;b.className='vbar c';b.innerHTML='<b>PANTALLA DEL CLIENTE</b> · lo que ve cada socio en su celular'}else if(v==='panel'){b.hidden=false;b.className='vbar d';b.innerHTML='<b>PANTALLA DEL DUEÑO Y STAFF</b> · desde aquí se controla el gimnasio'}else b.hidden=true}
 
 /* ---- Eventos ---- */
@@ -1058,7 +1061,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t
   if(d.pmclose!==undefined){$('#pMenu').hidden=true;document.body.style.overflow='';return}
   if(d.pt){ptab=d.pt;$('#pMenu').hidden=true;document.body.style.overflow='';renderAll();return scrollTo(0,0)}
   if(d.pgt){planTab=d.pgt;return renderAll()}
-  if(d.sede){selC=null;SEDE=d.sede;try{localStorage.setItem('sf_sede',SEDE)}catch(_){}return renderAll()}
+  if(d.sede){selC=null;SEDE=d.sede;try{if(SEDE!=='all')localStorage.setItem('sf_sede',SEDE)}catch(_){}return renderAll()}
   if(d.lvd!==undefined){lvDay=+d.lvd;return renderLive()}
   if(d.lvs!==undefined){dCli=DIAS[lvDay];try{localStorage.setItem('sf_pend',JSON.stringify({day:dCli}))}catch(_){}renderAll();goAcc();return}
   if(d.pick){regPlan=d.pick;cstage=(cur&&C(cur))?'plan':'reg';try{localStorage.setItem('sf_pend',JSON.stringify({plan:d.pick}))}catch(_){}renderAll();goAcc();return toast(cstage==='reg'?'Crea tu cuenta para continuar con tu plan.':'Revisa tu plan y continúa a pago.',2600)}
@@ -1098,7 +1101,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t
   if(d.pd){dPan=d.pd;gateMsg=null;return renderAll()}
   if(d.ps!==undefined){selSlot=+d.ps;gateMsg=null;return renderAll()}
   if(d.hd){dPan=d.hd;selSlot=+d.hs;gateMsg=null;return renderAll()}
-  if(d.allok!==undefined){S.reservas.filter(r=>r.fecha===dPan&&r.slot===selSlot&&(r.sede||'iz')===SEDE&&r.estado==='reservada').forEach(r=>r.estado='asistio');save();toast('Lista pasada: todos marcados como asistieron.');return renderAll()}
+  if(d.allok!==undefined){S.reservas.filter(r=>r.fecha===dPan&&r.slot===selSlot&&(SEDE==='all'||(r.sede||'iz')===SEDE)&&r.estado==='reservada').forEach(r=>r.estado='asistio');save();toast('Lista pasada: todos marcados como asistieron.');return renderAll()}
   if(d.copy!==undefined){const L=lista(dPan,selSlot).sort((a,b)=>a.id-b.id),tx='Street FIT · '+SLOTS[selSlot]+' · '+dparts(dPan).l+'\n'+L.map((r,i)=>(i+1)+'. '+C(r.cid).nombre+' ('+C(r.cid).clases+' clases)').join('\n');try{navigator.clipboard.writeText(tx).then(()=>toast('Lista copiada.'),()=>toast('No pude copiar: tu navegador lo bloqueó.'))}catch(_){toast('No pude copiar: tu navegador lo bloqueó.')}return}
   if(d.m)return marcar(+d.id,d.m);
   if(t.id==='gateBtn')return puerta();
