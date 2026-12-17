@@ -612,6 +612,12 @@ html[data-mode=panel] body:has(#v-panel:not([hidden])) #pSplash{display:none}
 
 #pSede{margin-top:.9rem}
 .sedes.pn{max-width:none;grid-auto-columns:1fr}
+.ctabs.pt-g{margin:.2rem 0 .9rem;padding:0;background:none;border:0;box-shadow:none;border-radius:0}
+.ctabs .pt-i{background:#fff;border:1.5px solid #D5E4EC;border-radius:18px;color:var(--text);padding:.7rem .2rem .6rem;min-height:0;box-shadow:0 8px 20px -16px rgba(11,110,156,.6)}
+.ctabs .pt-i[aria-selected=true]{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 12px 24px -14px rgba(11,110,156,.9)}
+.ctabs .pt-i .pm-ic{background:#E7F4FB}.ctabs .pt-i[aria-selected=true] .pm-ic{background:rgba(255,255,255,.25)}
+.ctabs .pt-i b{font-size:.74rem}
+@media(min-width:760px){.ctabs.pt-g{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -862,7 +868,7 @@ function renderPortal(){if(cstage!=='reg'&&!(cur&&C(cur))){cur=null;animRings=fa
   let h=`<div class="me"><div class="id"><span class="av big" style="--c:${avc(c.id)}">${ini(c.nombre)}</span><div><p class="tag">Hola</p><h3>${esc(c.nombre)}</h3><p class="muted">${c.pago==='ok'||c.clases?pname(c.plan)+' · vence '+vt:'Sin plan activo'}</p></div></div>
   <div class="bal2"><div class="pring" style="--p:${pr}" aria-label="${c.clases} clases disponibles"><b>${c.clases}</b></div><div><span class="tag">Clases disponibles</span><br><span class="pill" data-s="${st}">${ok?'Acceso activo':c.congelado?'Plan congelado':c.pago==='revision'?'Pago en revisión':c.pago==='ok'?'Sin clases':'Sin acceso'}</span></div></div>
   <button class="qrbig2 ${ok?'':'off'}" type="button" data-qr="${c.id}"><span class="qq">${qrSvg(c.id,150)}</span><span class="qt"><b>Mi pase QR</b><small>${ok?'Muéstralo en la puerta para entrar':'Se activa cuando tengas un plan'}</small><em>Toca para ampliar</em></span></button></div>`;
-  h+=`<div class="ctabs" role="tablist" aria-label="Mi cuenta">${[['reservar','Reservar'],['clases','Mis clases'],['pagos','Pagos'],['perfil','Perfil']].map(t=>`<button type="button" role="tab" data-ct="${t[0]}" aria-selected="${ctab===t[0]}">${t[1]}</button>`).join('')}</div>`;
+  h+=`<div class="ctabs pt-g" role="tablist" aria-label="Mi cuenta">${[['reservar','Reservar',PIC.hoy],['clases','Mis clases',CIC.clases],['pagos','Pagos',PIC.pagos],['perfil','Perfil',PIC.clientes]].map(t=>`<button type="button" role="tab" class="pt-i" data-ct="${t[0]}" aria-selected="${ctab===t[0]}"><span class="pm-ic">${t[2]}</span><b>${t[1]}</b></button>`).join('')}</div>`;
   if(!ok&&ctab==='reservar'){
     if(c.congelado)h+=`<div class="lockbox" role="status"><b>Tu plan está congelado</b><span class="muted">Hablaremos con recepción para reactivarlo cuando vuelvas.</span></div>`;
     else if(c.pago==='revision')h+=`<div class="lockbox" role="status"><b>Recibimos tu pago</b><span class="muted">Apenas lo validen se activa tu acceso y puedes reservar. Mientras, mira los cupos de abajo.</span></div>`;
@@ -939,6 +945,7 @@ const stg=(n,s)=>!abierto(s)?['Cerrado','lo']:n>=capOf(s)?['Completo','full']:n/
 const dm=f=>f.slice(5).split('-').reverse().join('/');
 const proximas=cid=>S.reservas.filter(r=>r.cid===cid&&r.estado==='reservada'&&r.fecha>=DIAS[0]).sort((a,b)=>a.fecha.localeCompare(b.fecha)||a.slot-b.slot);
 const PIC={menu:'<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',hoy:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>',horarios:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',equipo:'<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 5a3.2 3.2 0 0 1 0 6M18 14c2.2.6 3.5 2.6 3.5 5"/></svg>',clientes:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>',pagos:'<svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19M6.5 15h4"/></svg>',reportes:'<svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',config:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>'};
+const CIC={clases:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg>'};
 const PT=[['hoy','Hoy'],['horarios','Horarios'],['equipo','Equipo'],['clientes','Clientes'],['pagos','Pagos'],['reportes','Reportes'],['config','Configuración']];
 const dl=d=>d<0?`<span class="dl bad">Venció hace ${-d} d</span>`:d===0?'<span class="dl bad">Vence hoy</span>':d<=7?`<span class="dl warn">En ${d} d</span>`:`<span class="dl ok">En ${d} d</span>`;
 function renderPT(){const own=role==='dueno',al=own?PT:PT.filter(p=>p[0]==='hoy'||p[0]==='clientes');if(!al.find(p=>p[0]===ptab))ptab='hoy';
