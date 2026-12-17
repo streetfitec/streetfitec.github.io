@@ -736,6 +736,9 @@ html[data-mode=panel] body:has(#v-panel:not([hidden])) #pSplash{display:none}
 .lp-hero{min-height:0!important;padding:3.2rem 1.2rem 2rem!important}
 .lp-hero::after{width:100%!important;right:-30%!important;bottom:-30%!important;opacity:.35!important}
 @media(min-width:900px){.lp-hero{padding:4rem 1.2rem 3rem!important}}
+.lp-hero::after{display:none!important}
+.lp-hero::before{-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 92%);mask-image:linear-gradient(180deg,#000 55%,transparent 92%)}
+.lp-hero{background:linear-gradient(180deg,#DDF1FA 0%,#F3F8FB 100%)!important}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
