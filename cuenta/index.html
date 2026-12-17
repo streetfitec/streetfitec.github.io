@@ -714,6 +714,7 @@ html[data-mode=panel] body:has(#v-panel:not([hidden])) #pSplash{display:none}
 #agenda .ag{display:grid!important;grid-template-columns:4.6rem 1fr auto;align-items:center;gap:.8rem;padding:.8rem 1rem!important}
 #agenda .ag .s{display:none!important}
 #agenda .ag .b{min-width:0}
+#agenda .ag.done{opacity:.55;background:#F3F7FA}#agenda .ag.done[aria-pressed=true]{opacity:1}#agenda .ag .c{display:grid;justify-items:end}#agenda .ag .dn{font:700 .62rem var(--f);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -907,7 +908,7 @@ function seed(){
   return{v:1,clientes:[],reservas:[],pagos:[],hist:[],rid:0,pid:0,cfg};
 }
 let buscaT='',ptab='hoy',vf='todos',cstage='app',ctab='reservar',regPlan='p12',regMet='Transferencia',compName='';const sess=()=>{try{return localStorage.getItem('sf_cur')}catch(_){return null}},setCur=id=>{cur=id;try{if(id)localStorage.setItem('sf_cur',id);else localStorage.removeItem('sf_cur')}catch(_){}};
-let S,flash=null,cur=sess(),dCli=DIAS[0],dPan=DIAS[0],role=null,selSlot=0,gateMsg=null,busca='',lastPago=null;
+let S,flash=null,cur=sess(),dCli=DIAS[0],dPan=DIAS[0],role=null,selSlot=nowSlot(),gateMsg=null,busca='',lastPago=null;
 function load(){try{const j=JSON.parse(localStorage.getItem(K));if(j&&j.v===1&&j.cfg)return j}catch(_){}return null}
 let bc=null;try{bc=new BroadcastChannel(K)}catch(_){}
 function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(_){}try{bc&&bc.postMessage(1)}catch(_){}}
@@ -1071,7 +1072,7 @@ function renderPanel(){const own=role==='dueno',dp=dparts(dPan);if(SEDE==='all'&
   $('#kpis').innerHTML=k.map(x=>`<div class="card kpi ${x[2]}"><span class="tag">${x[0]}</span><b>${x[1]}</b><small>${x[3]}</small></div>`).join('');
   $('#pdays').innerHTML=DIAS.map(f=>{const p=dparts(f);return`<button type="button" data-pd="${f}" aria-pressed="${f===dPan}">${p.w}<b>${p.n}</b></button>`}).join('');
   $('#hm').innerHTML='<span></span>'+DIAS.map(f=>{const p=dparts(f);return`<span class="hd ${f===dPan?'on':''}">${p.w}<b>${p.n}</b></span>`}).join('')+SLOTS.map((t,s)=>`<span class="rl">${t}</span>`+DIAS.map(f=>{const n=lista(f,s).length;return`<button type="button" class="hc" data-l="${lvl(n,s)}" data-hd="${f}" data-hs="${s}" aria-pressed="${f===dPan&&s===selSlot}" aria-label="${t}, ${dparts(f).l}: ${abierto(s)?n+' de '+capOf(s):'cerrado'}">${abierto(s)?n:'—'}</button>`}).join('')).join('');
-  $('#agenda').innerHTML=`<h2 class="h2s">Horarios de ${dp.l}</h2><p class="sub2" style="margin:-.3rem 0 .8rem">Toca un horario para ver quién viene.</p>`+SLOTS.map((t,s)=>{const x=E[s],g=stg(x.n,s),tt=t.split(' '),fl=flash&&flash.f===dPan&&flash.s===s,cs=capOf(s);return`<button type="button" class="ag ${fl?'flash':''}" data-ps="${s}" aria-pressed="${s===selSlot}"><span class="t">${tt[0]}<sup>${tt[1]}</sup></span><span class="b"><i class="${barCls(x.n,s)}" style="--w:${Math.min(100,Math.round(x.n/cs*100))}%"></i></span><span class="c">${x.n}<small>/${cs}</small></span></button>`}).join('');
+  $('#agenda').innerHTML=`<h2 class="h2s">Horarios de ${dp.l}</h2><p class="sub2" style="margin:-.3rem 0 .8rem">Toca un horario para ver quién viene.</p>`+SLOTS.map((t,s)=>{const x=E[s],g=stg(x.n,s),tt=t.split(' '),fl=flash&&flash.f===dPan&&flash.s===s,cs=capOf(s);return`<button type="button" class="ag ${fl?'flash':''} ${slotDone(dPan,s)?'done':''}" data-ps="${s}" aria-pressed="${s===selSlot}"><span class="t">${tt[0]}<sup>${tt[1]}</sup></span><span class="b"><i class="${barCls(x.n,s)}" style="--w:${Math.min(100,Math.round(x.n/cs*100))}%"></i></span><span class="c"><span>${x.n}<small>/${cs}</small></span>${slotDone(dPan,s)?'<em class="dn">Terminó</em>':''}</span></button>`}).join('');
   const L=lista(dPan,selSlot).sort((a,b)=>a.id-b.id),x=E[selSlot],cs=capOf(selSlot),half=Math.ceil(cs/2),asg=ASG()[selSlot];
   const row=r=>{const c=C(r.cid),low=c.clases===0?'<span class="warnb">Última clase del plan</span>':c.clases===1?'<span class="warnb">Le queda 1 clase</span>':'';return`<li><span class="who2"><span class="av" style="--c:${avc(c.id)}">${ini(c.nombre)}</span><span><b>${esc(c.nombre)}${low}</b><small>${c.clases} clases restantes · ${PLANES[c.plan].n}</small></span></span><span style="display:flex;gap:.4rem;align-items:center;flex-wrap:wrap"><span class="pill" data-s="${r.estado}">${r.estado==='asistio'?'Asistió':r.estado==='falto'?'No vino':'Por llegar'}</span><button class="btn btn--ghost btn--sm" data-qr="${c.id}" type="button" aria-label="Ver QR de ${esc(c.nombre)}">QR</button><button class="btn btn--ghost btn--sm" data-m="asistio" data-id="${r.id}" type="button">Asistió</button><button class="btn btn--ghost btn--sm" data-m="falto" data-id="${r.id}" type="button">No vino</button></span></li>`};
   let ros='';if(!abierto(selSlot))ros='<li class="muted">Este horario está cerrado. El dueño puede abrirlo en «Horarios».</li>';else if(!L.length)ros='<li class="muted">Nadie reservó este horario todavía.</li>';else if(SEDE==='all'){ros=SEDES.map(sd=>{const Ls=L.filter(r=>(r.sede||'iz')===sd.id);return Ls.length?`<li class="g">${sd.n} · ${Ls.length}</li>`+Ls.map(row).join(''):''}).join('')}else{ros=`<li class="g">Grupo A · ${esc(nameT(asg[0]))}</li>`+L.slice(0,half).map(row).join('');if(L.length>half)ros+=`<li class="g">Grupo B · ${esc(nameT(asg[1]))}</li>`+L.slice(half).map(row).join('')}
@@ -1157,6 +1158,8 @@ function puerta(){const v=($('#gateIn')||{value:''}).value.trim();if(!v)return;
 
 /* ===== Asistencia por QR ===== */
 const hhmm=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+function nowSlot(){const d=new Date(),m=d.getHours()*60+d.getMinutes();for(let i=0;i<SLOTS.length;i++){if(slotMin(i)[1]>m)return i}return SLOTS.length-1}
+function slotDone(f,s){return f===iso(new Date())&&slotMin(s)[1]<=new Date().getHours()*60+new Date().getMinutes()}
 function slotMin(sl){const m=SLOTS[sl].match(/(\d+)\D+(\d+)\s*(am|pm)/i);let a=+m[1],b=+m[2];if(m[3].toLowerCase()==='pm'){if(a<12)a+=12;if(b<12)b+=12}return[a*60,b*60]}
 const hmTxt=min=>Math.floor(min/60)+':'+String(min%60).padStart(2,'0');
 function checkin(cid,sedeId,via,force){
