@@ -536,6 +536,38 @@ body.acc #reserva{padding-top:1.4rem;min-height:80vh}
 .vs-c a{display:grid;gap:.1rem;padding:.75rem .9rem;border-radius:16px;background:rgba(255,255,255,.95);font:700 .88rem var(--f);box-shadow:0 8px 20px -16px rgba(4,18,26,.6)}
 .vs-c small{font:500 .74rem var(--f);color:var(--muted);overflow-wrap:anywhere}
 .soon{font:800 .6rem var(--f);font-style:normal;letter-spacing:.1em;text-transform:uppercase;padding:.15rem .5rem;border-radius:99px;background:var(--brand);color:#fff;margin-left:.3rem;vertical-align:middle}
+
+/* cuenta cliente: UX simple */
+body.acc #reserva>.lp-wrap>.lp-k,body.acc #reserva>.lp-wrap>.lp-t,body.acc #reserva>.lp-wrap>.lp-p{display:none}
+body.acc #reserva{padding-top:1rem}
+body.acc .lp-wa{display:none}
+.lp-foot .small .lnk{font-size:.72rem;opacity:.55;text-decoration:none;letter-spacing:.08em;text-transform:uppercase}
+.qrbig2{width:100%;display:grid;grid-template-columns:auto 1fr;gap:1.1rem;align-items:center;text-align:left;padding:1rem;border-radius:24px;border:1px solid rgba(26,163,221,.25);background:#fff;cursor:pointer;font-family:var(--f);box-shadow:0 18px 40px -26px rgba(11,110,156,.7);margin-top:.2rem}
+.qrbig2 .qq{display:block;padding:.5rem;border-radius:16px;background:#fff;border:1px solid #E1EDF3;line-height:0}.qrbig2 .qq svg{width:min(38vw,150px);height:auto}
+.qrbig2 .qt{display:grid;gap:.25rem}.qrbig2 b{font:400 1.5rem/1 var(--fh);text-transform:uppercase}.qrbig2 small{color:var(--muted);font-size:.84rem;line-height:1.35}.qrbig2 em{font:700 .68rem var(--f);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--brand-d);margin-top:.3rem}
+.qrbig2.off .qq{opacity:.35;filter:grayscale(1)}
+.me{display:grid!important;gap:1rem}
+.cal2{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(54px,1fr);gap:.4rem;overflow-x:auto;padding:.2rem 0 .8rem;scrollbar-width:none}.cal2::-webkit-scrollbar{display:none}
+.cal2 button{display:grid;gap:.1rem;justify-items:center;padding:.55rem .2rem;border-radius:16px;border:1px solid var(--line);background:#fff;color:var(--muted);font:700 .7rem var(--f);text-transform:capitalize;cursor:pointer}.cal2 button b{font:400 1.4rem/1 var(--fh);color:var(--text)}
+.cal2 button[aria-pressed=true]{background:var(--text);border-color:var(--text);color:#fff}.cal2 button[aria-pressed=true] b{color:#fff}
+.grp2{margin:.6rem 0 .45rem}.grp2 span{display:flex;align-items:center;gap:.45rem;font:800 .68rem var(--f);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}.grp2 .ic{width:1rem;height:1rem;fill:none;stroke:currentColor;stroke-width:2}
+.chs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+.ch{display:grid;gap:.1rem;text-align:left;padding:.75rem .9rem;border-radius:16px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-family:var(--f);transition:border-color .15s,background .15s,transform .15s}
+.ch b{font:700 .98rem var(--f);color:var(--text)}.ch small{font:600 .74rem var(--f);color:var(--brand-d)}
+.ch.low small{color:#B45309}
+.ch.sel{border-color:var(--brand);background:#E8F6FD;box-shadow:0 0 0 3px rgba(26,163,221,.18)}
+.ch.mine{border-color:#1DB954;background:#EAF8EF}.ch.mine small{color:#15803D}
+.ch:disabled{opacity:.45;cursor:default;background:#F3F7FA}
+.mytk{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.8rem;padding:.8rem 1rem;border-radius:18px;background:#EAF8EF;border:1px solid #BFE8CD;margin-bottom:.4rem}
+.mytk .ck{display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:#1DB954}.mytk .ck .ic{width:1.1rem;height:1.1rem;stroke:#fff;fill:none;stroke-width:2.5}
+.mytk small{display:block;font:700 .68rem var(--f);letter-spacing:.08em;text-transform:uppercase;color:#15803D}.mytk b{font:700 .95rem var(--f)}
+.cbar{position:sticky;bottom:.8rem;z-index:15;display:grid;grid-template-columns:1fr auto;align-items:center;gap:.8rem;margin-top:1rem;padding:.7rem .7rem .7rem 1.1rem;border-radius:22px;background:#04121A;color:#fff;box-shadow:0 18px 40px -14px rgba(4,18,26,.7)}
+.cbar small{display:block;font:600 .72rem var(--f);opacity:.7;text-transform:capitalize}.cbar b{font:400 1.5rem/1.1 var(--fh);letter-spacing:.02em}
+.cbar .btn-go{min-height:46px}
+.fnote{font-size:.78rem;margin-top:1rem;text-align:center}
+@media(min-width:700px){.chs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.qrbig2 b{font-size:1.25rem!important;white-space:nowrap}.qrbig2 .qq svg{width:min(34vw,140px)}
+body.acc .lp-brushf{display:none}body.acc .lp-foot{padding-top:1.2rem}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -627,7 +659,7 @@ body.acc #reserva{padding-top:1.4rem;min-height:80vh}
     </div>
   </div></section>
 
-  <footer class="lp-foot"><img class="lp-brushf" src="img/brush2.png" alt="" aria-hidden="true"><img src="img/logo.jpg" alt="" width="56" height="56"><p>Street FIT · Izamba, Ambato</p><p class="small"><button class="lnk" type="button" data-staff>Acceso del equipo</button></p></footer>
+  <footer class="lp-foot"><img class="lp-brushf" src="img/brush2.png" alt="" aria-hidden="true"><img src="img/logo.jpg" alt="" width="56" height="56"><p>Street FIT · Izamba, Ambato</p><p class="small"><button class="lnk" type="button" data-staff>Panel</button></p></footer>
   <a class="lp-wa" href="https://wa.me/593995760341" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" width="26" height="26" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.900 11.900 0 0 0 4.600 4c1.700.7 2.300.8 3.100.7a2.600 2.600 0 0 0 1.700-1.200 2 2 0 0 0 .1-1.200c-.1-.1-.3-.2-.5-.3z"/></svg></a>
   </div>
 
@@ -783,7 +815,7 @@ function renderPortal(){if(cstage!=='reg'&&!(cur&&C(cur))){cur=null;animRings=fa
   const c=C(cur),ok=acceso(c),tot=PLANES[c.plan].c,pr=Math.min(100,Math.round(c.clases/tot*100)),v=new Date(c.vence+'T12:00'),vt=v.getDate()+' '+v.toLocaleDateString('es-EC',{month:'short'}).replace('.',''),st=ok?'ok':c.congelado?'sin':c.pago==='revision'?'revision':'sin';
   let h=`<div class="me"><div class="id"><span class="av big" style="--c:${avc(c.id)}">${ini(c.nombre)}</span><div><p class="tag">Hola</p><h3>${esc(c.nombre)}</h3><p class="muted">${c.pago==='ok'||c.clases?pname(c.plan)+' · vence '+vt:'Sin plan activo'}</p></div></div>
   <div class="bal2"><div class="pring" style="--p:${pr}" aria-label="${c.clases} clases disponibles"><b>${c.clases}</b></div><div><span class="tag">Clases disponibles</span><br><span class="pill" data-s="${st}">${ok?'Acceso activo':c.congelado?'Plan congelado':c.pago==='revision'?'Pago en revisión':c.pago==='ok'?'Sin clases':'Sin acceso'}</span></div></div>
-  <button class="qrmini ${ok?'':'off'}" type="button" data-qr="${c.id}"><span class="qrb">${qrSvg(c.id,64)}</span><span><b>Mi pase QR</b><small>${ok?'Muéstralo en la puerta':'Se activa con tu plan'}</small></span></button></div>`;
+  <button class="qrbig2 ${ok?'':'off'}" type="button" data-qr="${c.id}"><span class="qq">${qrSvg(c.id,150)}</span><span class="qt"><b>Mi pase QR</b><small>${ok?'Muéstralo en la puerta para entrar':'Se activa cuando tengas un plan'}</small><em>Toca para ampliar</em></span></button></div>`;
   h+=`<div class="ctabs" role="tablist" aria-label="Mi cuenta">${[['reservar','Reservar'],['clases','Mis clases'],['pagos','Pagos'],['perfil','Perfil']].map(t=>`<button type="button" role="tab" data-ct="${t[0]}" aria-selected="${ctab===t[0]}">${t[1]}</button>`).join('')}</div>`;
   if(!ok&&ctab==='reservar'){
     if(c.congelado)h+=`<div class="lockbox" role="status"><b>Tu plan está congelado</b><span class="muted">Hablaremos con recepción para reactivarlo cuando vuelvas.</span></div>`;
@@ -792,11 +824,17 @@ function renderPortal(){if(cstage!=='reg'&&!(cur&&C(cur))){cur=null;animRings=fa
   if(ctab==='reservar')h+=tabRes(c,ok);else if(ctab==='clases')h+=tabClases(c);else if(ctab==='pagos')h+=tabPagos(c);else h+=tabPerfil(c);
   if(!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone)h=`<button class="inst-card" type="button" data-inst><span class="ib"><img src="icon-192.png" alt="" width="44" height="44"></span><span><b>Instala la app en tu celular</b><small>Ícono en tu pantalla de inicio, un toque y entras</small></span><i>${ico('arw')}</i></button>`+h;
   $('#portal').innerHTML=h;animRings=false;flash&&setTimeout(()=>{flash=null},1500)}
-function tabRes(c,ok){let h=sedeBar('in')+`<div class="cal" role="group" aria-label="Día">${DIAS.map(f=>{const p=dparts(f),dt=SLOTS.reduce((a,_,s)=>a+lista(f,s).length,0);return`<button type="button" data-cd="${f}" aria-pressed="${f===dCli}">${p.w}<b>${p.n}</b><i><u style="--w:${Math.round(dt/Math.max(1,totCap())*100)}%"></u></i></button>`}).join('')}</div>`;
-  const mia=delDia(cur,dCli);
-  h+=`<div class="grp">${ico('sun')}<span>Mañana</span></div><div class="sl">${[0,1,2,3].map(s=>slotCard(dCli,s,ok,mia)).join('')}</div><div class="grp">${ico('moon')}<span>Tarde</span></div><div class="sl">${[4,5,6,7].map(s=>slotCard(dCli,s,ok,mia)).join('')}</div>`;
-  const mis=S.reservas.filter(r=>r.cid===cur&&r.estado==='reservada').sort((a,b)=>a.fecha.localeCompare(b.fecha)||a.slot-b.slot);
-  h+=`<div class="mine-t"><span class="tag">Mis reservas</span>${mis.length?mis.map(r=>{const p=dparts(r.fecha);return`<div class="tk"><div class="dt">${p.w}<b>${p.n}</b></div><div><strong>${slL(r)}</strong><span class="muted" style="font-size:.85rem">${p.l}</span></div><button class="btn btn--ghost btn--sm" data-cancel="${r.id}" type="button">Cancelar</button></div>`}).join(''):'<p class="muted">Aún no tienes clases reservadas. Elige un horario arriba.</p>'}<p class="muted" style="font-size:.8rem">Una clase por día · cancela hasta ${S.cfg.pol.cancel} h antes.</p></div>`;return h}
+let selC=null;
+function chipSlot(f,s,ok,mia){const on=abierto(s),cap=capOf(s),n=lista(f,s).length,left=cap-n,full=on&&n>=cap,mine=mia&&mia.slot===s&&(mia.sede||'iz')===SEDE,sel=selC===s&&!mia,dis=!on||full||!ok||(mia&&!mine);
+  const sub=!on?'Cerrado':mine?'Tu clase':full?'Completo':left<=3?(left===1?'Último cupo':left+' cupos'):left+' libres';
+  return `<button type="button" class="ch ${sel?'sel':''} ${mine?'mine':''} ${left<=3&&on&&!full?'low':''}" ${dis&&!mine?'disabled':''} data-slp="${s}" aria-pressed="${sel||mine}"><b>${SLOTS[s]}</b><small>${sub}</small></button>`}
+function tabRes(c,ok){const mia=delDia(cur,dCli);const fd=dparts(dCli);
+  let h=sedeBar('in')+`<div class="cal2" role="group" aria-label="Día">${DIAS.map((f,i)=>{const p=dparts(f);return`<button type="button" data-cd="${f}" aria-pressed="${f===dCli}"><span>${i===0?'Hoy':p.w}</span><b>${p.n}</b></button>`}).join('')}</div>`;
+  if(mia){h+=`<div class="mytk"><span class="ck">${ico('check')}</span><div><small>Tu clase ese día</small><b>${slL(mia)}</b></div><button class="btn btn--ghost btn--sm" data-cancel="${mia.id}" type="button">Cancelar</button></div>`}
+  h+=`<div class="grp2"><span>${ico('sun')}Mañana</span></div><div class="chs">${[0,1,2,3].map(s=>chipSlot(dCli,s,ok,mia)).join('')}</div><div class="grp2"><span>${ico('moon')}Tarde</span></div><div class="chs">${[4,5,6,7].map(s=>chipSlot(dCli,s,ok,mia)).join('')}</div>`;
+  if(selC!==null&&!mia&&ok){h+=`<div class="cbar"><div><small>${fd.w} ${fd.n} · ${sedeN(SEDE).s}</small><b>${SLOTS[selC]}</b></div><button class="btn-go" type="button" data-res="${selC}"><span>Confirmar</span><i>${ico('arw')}</i></button></div>`}
+  else h+=`<p class="muted fnote">Una clase por día · cancela hasta ${S.cfg.pol.cancel} h antes. Tus próximas clases están en «Mis clases».</p>`;
+  return h}
 const rl={reservada:'Reservada',asistio:'Asististe',falto:'No viniste',cancelada:'Cancelada'};
 function tabClases(c){const mis=S.reservas.filter(r=>r.cid===c.id&&r.estado==='reservada').sort((a,b)=>a.fecha.localeCompare(b.fecha)||a.slot-b.slot),his=S.reservas.filter(r=>r.cid===c.id&&r.estado!=='reservada').sort((a,b)=>b.fecha.localeCompare(a.fecha)||b.slot-a.slot).slice(0,8),d=diasA(c),as=S.reservas.filter(r=>r.cid===c.id&&r.estado==='asistio').length;
   return`<div class="flow" style="margin-top:1rem"><div class="fich"><div class="stats"><div><b>${c.clases}</b>clases disponibles</div><div><b>${as}</b>asistencias</div><div><b>${d<0?'Venció':d+' d'}</b>${d<0?'renueva tu plan':'para vencer'}</div></div></div>
@@ -966,13 +1004,14 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t
   if(t.hasAttribute('data-owner-go')){role='dueno';ptab='hoy'}
   if(d.v)return ver(d.v);
   if(t.hasAttribute('data-go')){e.preventDefault();const el=$(t.getAttribute('href'));el&&el.scrollIntoView({behavior:'smooth'});return}
-    if(d.cd){dCli=d.cd;return renderAll()}
-  if(d.res!==undefined){if(reservar(cur,dCli,+d.res))toast('¡Reservado! Tu entrenador ya sabe que vienes.');return}
+    if(d.cd){dCli=d.cd;selC=null;return renderAll()}
+  if(d.slp!==undefined){selC=selC===+d.slp?null:+d.slp;return renderAll()}
+  if(d.res!==undefined){selC=null;if(reservar(cur,dCli,+d.res))toast('¡Reservado! Tu entrenador ya sabe que vienes.');else renderAll();return}
   if(d.cancel)return cancelar(+d.cancel);
   if(d.role){role=d.role;return renderAll()}
   if(d.pt){ptab=d.pt;return renderAll()}
   if(d.pgt){planTab=d.pgt;return renderAll()}
-  if(d.sede){SEDE=d.sede;try{localStorage.setItem('sf_sede',SEDE)}catch(_){}return renderAll()}
+  if(d.sede){selC=null;SEDE=d.sede;try{localStorage.setItem('sf_sede',SEDE)}catch(_){}return renderAll()}
   if(d.lvd!==undefined){lvDay=+d.lvd;return renderLive()}
   if(d.lvs!==undefined){dCli=DIAS[lvDay];renderAll();goAcc();return}
   if(d.pick){regPlan=d.pick;cstage=(cur&&C(cur))?'plan':'reg';renderAll();goAcc();return toast(cstage==='reg'?'Crea tu cuenta para continuar con tu plan.':'Revisa tu plan y continúa a pago.',2600)}
