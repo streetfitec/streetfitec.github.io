@@ -722,6 +722,15 @@ html[data-mode=panel] body:has(#v-panel:not([hidden])) #pSplash{display:none}
 .cco .av{width:2.4rem;height:2.4rem;border-radius:50%;display:grid;place-items:center;background:var(--c,#1AA3DD);color:#fff;font:700 .85rem var(--f);border:2px solid #04121A}
 .cco b{display:block;font:400 1.15rem/1.1 var(--fh);text-transform:uppercase;letter-spacing:.02em}.cco small{font:600 .8rem var(--f);color:var(--brand-d)}
 .cco .dots{display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end;max-width:5.2rem}.cco .dots i{width:.55rem;height:.55rem;border-radius:50%;background:#CFE9F6}.cco .dots i.on{background:#04121A}
+.coachc .cco{width:100%;text-align:left;font-family:var(--f);cursor:pointer;background:transparent;border:2px solid transparent;border-radius:16px;padding:.5rem .55rem;margin-top:.3rem;grid-template-columns:auto 1fr auto auto}
+.coachc .cco+.cco{border-top-color:transparent}
+.coachc .cco.on{background:#E8F5FC;border-color:#1AA3DD}
+.coachc .cco:disabled{opacity:.5;cursor:not-allowed}
+.coachc .cco .cn{display:grid;min-width:0}
+.coachc .cco .rd{width:1.3rem;height:1.3rem;border-radius:50%;border:2.5px solid #04121A;background:#fff;display:grid;place-items:center}
+.coachc .cco.on .rd{background:#1AA3DD}.coachc .cco.on .rd::after{content:"";width:.45rem;height:.45rem;border-radius:50%;background:#fff}
+.coachc .cco{display:grid;align-items:center;gap:.6rem}
+.cco .dots{max-width:3.6rem}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -941,8 +950,11 @@ function applyPlanes(){try{Object.keys(PLANES).forEach(k=>{const x=S.cfg.planes[
 const planesOn=()=>Object.keys(PLANES).filter(k=>S.cfg.planes[k].on);
 const lista=(f,s)=>S.reservas.filter(r=>r.fecha===f&&r.slot===s&&(SEDE==='all'||(r.sede||'iz')===SEDE)&&r.estado!=='cancelada');
 const delDia=(cid,f)=>S.reservas.find(r=>r.cid===cid&&r.fecha===f&&r.estado!=='cancelada');
-function reservar(cid,f,s){const c=C(cid);if(!acceso(c)||!abierto(s)||delDia(cid,f)||lista(f,s).length>=capOf(s))return false;
-  S.reservas.push({id:++S.rid,cid,fecha:f,slot:s,sede:SEDE,estado:'reservada'});c.clases--;flash={f,s};save();track('reserva',{slot:s});renderAll();return true}
+function grp(f,s){const cs=capOf(s),half=Math.ceil(cs/2),caps=[half,cs-half],L=lista(f,s).slice().sort((a,b)=>a.id-b.id),G=[[],[]];
+  L.filter(r=>r.g===0||r.g===1).forEach(r=>G[r.g].push(r));L.filter(r=>r.g!==0&&r.g!==1).forEach(r=>{G[G[0].length<caps[0]?0:1].push(r)});return{G,caps}}
+function reservar(cid,f,s,gsel){const c=C(cid);if(!acceso(c)||!abierto(s)||delDia(cid,f)||lista(f,s).length>=capOf(s))return false;
+  const {G,caps}=grp(f,s);let g=(gsel===0||gsel===1)?gsel:(G[0].length<caps[0]?0:1);if(G[g].length>=caps[g]){g=g?0:1;if(G[g].length>=caps[g])return false}
+  S.reservas.push({id:++S.rid,cid,fecha:f,slot:s,sede:SEDE,g,estado:'reservada'});c.clases--;flash={f,s};save();track('reserva',{slot:s});renderAll();return true}
 function cancelar(id){const r=S.reservas.find(x=>x.id===id);if(!r||r.estado!=='reservada')return;r.estado='cancelada';C(r.cid).clases++;save();renderAll();toast('Reserva cancelada. Tu clase volvió a tu saldo.')}
 function marcar(id,e){const r=S.reservas.find(x=>x.id===id);if(r){r.estado=e;save();renderAll()}}
 function activar(cid,plan){const c=C(cid);c.plan=plan;c.clases+=PLANES[plan].c;c.pago='ok';c.vence=iso(addD(new Date(),S.cfg.pol.vence))}
@@ -991,9 +1003,14 @@ function renderPortal(){if(cstage!=='reg'&&!(cur&&C(cur))){cur=null;animRings=fa
   if(ctab==='reservar')h+=tabRes(c,ok);else if(ctab==='clases')h+=tabClases(c);else if(ctab==='pagos')h+=tabPagos(c);else h+=tabPerfil(c);
   if(!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone)h=`<button class="inst-card" type="button" data-inst><span class="ib"><img src="../icon-192.png" alt="" width="44" height="44"></span><span><b>Instala la app en tu celular</b><small>Ícono en tu pantalla de inicio, un toque y entras</small></span><i>${ico('arw')}</i></button>`+h;
   $('#portal').innerHTML=h;animRings=false;flash&&setTimeout(()=>{flash=null},1500)}
-function coachCard(f,s){const cs=capOf(s),half=Math.ceil(cs/2),n=lista(f,s).length,A=ASG()[s]||[],g=[{id:A[0],cap:half,used:Math.min(n,half)},{id:A[1],cap:cs-half,used:Math.max(0,n-half)}];
-  const rows=[];g.forEach(x=>{const r=rows.find(y=>y.id===x.id);if(r){r.cap+=x.cap;r.used+=x.used}else rows.push({...x})});
-  return `<div class="coachc"><div class="cch"><span>Coaches · ${SLOTS[s]}</span></div>${rows.map(r=>{const left=r.cap-r.used,nm=nameT(r.id);return`<div class="cco"><span class="av" style="--c:${avc(r.id)}">${ini(nm)}</span><div><b>${esc(nm)}</b><small>${left<=0?'Sin cupos':left===1?'1 cupo libre':left+' cupos libres'}</small></div><span class="dots" aria-hidden="true">${Array.from({length:r.cap},(_,i)=>`<i class="${i<r.used?'on':''}"></i>`).join('')}</span></div>`}).join('')}</div>`}
+let selG=null,selGK='';
+function selCoachName(){if(selC===null||selG===null)return'';const A=ASG()[selC]||[],id=selG==='auto'?A[0]:A[selG];return id?' · '+esc(nameT(id)):''}
+function coachCard(f,s){const {G,caps}=grp(f,s),A=ASG()[s]||[],k=f+s+SEDE;if(selGK!==k){selGK=k;selG=null}
+  const rows=[0,1].map(i=>({i,id:A[i],cap:caps[i],used:G[i].length}));let list=[];
+  rows.forEach(r=>{const m=list.find(y=>y.id===r.id);if(m){m.cap+=r.cap;m.used+=r.used;m.gs.push(r.i)}else list.push({id:r.id,cap:r.cap,used:r.used,gs:[r.i]})});
+  const free=r=>r.cap-r.used;const key=r=>r.gs.length>1?'auto':String(r.gs[0]);
+  if(!list.some(r=>String(selG)===key(r)&&free(r)>0)){const f1=list.find(r=>free(r)>0);selG=f1?(f1.gs.length>1?'auto':f1.gs[0]):null}
+  return `<div class="coachc"><div class="cch"><span>Elige tu coach · ${SLOTS[s]}</span></div>${list.map(r=>{const left=free(r),nm=nameT(r.id),on=String(selG)===key(r)&&left>0;return`<button type="button" class="cco ${on?'on':''}" data-cg="${key(r)}" ${left<=0?'disabled':''} aria-pressed="${on}"><span class="av" style="--c:${avc(r.id)}">${ini(nm)}</span><span class="cn"><b>${esc(nm)}</b><small>${left<=0?'Sin cupos':left===1?'1 cupo libre':left+' cupos libres'}</small></span><span class="dots" aria-hidden="true">${Array.from({length:r.cap},(_,j)=>`<i class="${j<r.used?'on':''}"></i>`).join('')}</span><span class="rd" aria-hidden="true"></span></button>`}).join('')}</div>`}
 let selC=null;
 function chipSlot(f,s,ok,mia){const on=abierto(s),cap=capOf(s),n=lista(f,s).length,left=cap-n,full=on&&n>=cap,mine=mia&&mia.slot===s&&(mia.sede||'iz')===SEDE,sel=selC===s&&!mia,dis=!on||full||!ok||(mia&&!mine);
   const sub=!on?'Cerrado':mine?'Tu clase':full?'Completo':left<=3?(left===1?'Último cupo':left+' cupos'):left+' libres';
@@ -1002,7 +1019,7 @@ function tabRes(c,ok){const mia=delDia(cur,dCli);const fd=dparts(dCli);
   let h=sedeBar('in')+`<div class="cal2" role="group" aria-label="Día">${DIAS.map((f,i)=>{const p=dparts(f);return`<button type="button" data-cd="${f}" aria-pressed="${f===dCli}"><span>${i===0?'Hoy':p.w}</span><b>${p.n}</b></button>`}).join('')}</div>`;
   if(mia){h+=`<div class="mytk"><span class="ck">${ico('check')}</span><div><small>Tu clase ese día</small><b>${slL(mia)}</b></div><button class="btn btn--ghost btn--sm" data-cancel="${mia.id}" type="button">Cancelar</button></div>`}
   h+=`<div class="grp2"><span>${ico('sun')}Mañana</span></div><div class="chs">${[0,1,2,3].map(s=>chipSlot(dCli,s,ok,mia)).join('')}</div><div class="grp2"><span>${ico('moon')}Tarde</span></div><div class="chs">${[4,5,6,7].map(s=>chipSlot(dCli,s,ok,mia)).join('')}</div>`;
-  if(selC!==null&&!mia&&ok){h+=coachCard(dCli,selC)+`<div class="cbar"><div><small>${fd.w} ${fd.n} · ${sedeN(SEDE).s}</small><b>${SLOTS[selC]}</b></div><button class="btn-go" type="button" data-res="${selC}"><span>Confirmar</span><i>${ico('arw')}</i></button></div>`}
+  if(selC!==null&&!mia&&ok){h+=coachCard(dCli,selC)+`<div class="cbar"><div><small>${fd.w} ${fd.n} · ${sedeN(SEDE).s}${selCoachName()}</small><b>${SLOTS[selC]}</b></div><button class="btn-go" type="button" data-res="${selC}"><span>Confirmar</span><i>${ico('arw')}</i></button></div>`}
   else h+=`<p class="muted fnote">Una clase por día · cancela hasta ${S.cfg.pol.cancel} h antes. Tus próximas clases están en «Mis clases».</p>`;
   return h}
 const rl={reservada:'Reservada',asistio:'Asististe',falto:'No viniste',cancelada:'Cancelada'};
@@ -1085,7 +1102,7 @@ function renderPanel(){const own=role==='dueno',dp=dparts(dPan);if(SEDE==='all'&
   $('#agenda').innerHTML=`<h2 class="h2s">Horarios de ${dp.l}</h2><p class="sub2" style="margin:-.3rem 0 .8rem">Toca un horario para ver quién viene.</p>`+SLOTS.map((t,s)=>{const x=E[s],g=stg(x.n,s),tt=t.split(' '),fl=flash&&flash.f===dPan&&flash.s===s,cs=capOf(s);return`<button type="button" class="ag ${fl?'flash':''} ${slotDone(dPan,s)?'done':''}" data-ps="${s}" aria-pressed="${s===selSlot}"><span class="t">${tt[0]}<sup>${tt[1]}</sup></span><span class="b"><i class="${barCls(x.n,s)}" style="--w:${Math.min(100,Math.round(x.n/cs*100))}%"></i></span><span class="c"><span>${x.n}<small>/${cs}</small></span>${slotDone(dPan,s)?'<em class="dn">Terminó</em>':''}</span></button>`}).join('');
   const L=lista(dPan,selSlot).sort((a,b)=>a.id-b.id),x=E[selSlot],cs=capOf(selSlot),half=Math.ceil(cs/2),asg=ASG()[selSlot];
   const row=r=>{const c=C(r.cid),low=c.clases===0?'<span class="warnb">Última clase del plan</span>':c.clases===1?'<span class="warnb">Le queda 1 clase</span>':'';return`<li><span class="who2"><span class="av" style="--c:${avc(c.id)}">${ini(c.nombre)}</span><span><b>${esc(c.nombre)}${low}</b><small>${c.clases} clases restantes · ${PLANES[c.plan].n}</small></span></span><span style="display:flex;gap:.4rem;align-items:center;flex-wrap:wrap"><span class="pill" data-s="${r.estado}">${r.estado==='asistio'?'Asistió':r.estado==='falto'?'No vino':'Por llegar'}</span><button class="btn btn--ghost btn--sm" data-qr="${c.id}" type="button" aria-label="Ver QR de ${esc(c.nombre)}">QR</button><button class="btn btn--ghost btn--sm" data-m="asistio" data-id="${r.id}" type="button">Asistió</button><button class="btn btn--ghost btn--sm" data-m="falto" data-id="${r.id}" type="button">No vino</button></span></li>`};
-  let ros='';if(!abierto(selSlot))ros='<li class="muted">Este horario está cerrado. El dueño puede abrirlo en «Horarios».</li>';else if(!L.length)ros='<li class="muted">Nadie reservó este horario todavía.</li>';else if(SEDE==='all'){ros=SEDES.map(sd=>{const Ls=L.filter(r=>(r.sede||'iz')===sd.id);return Ls.length?`<li class="g">${sd.n} · ${Ls.length}</li>`+Ls.map(row).join(''):''}).join('')}else{ros=`<li class="g">Grupo A · ${esc(nameT(asg[0]))}</li>`+L.slice(0,half).map(row).join('');if(L.length>half)ros+=`<li class="g">Grupo B · ${esc(nameT(asg[1]))}</li>`+L.slice(half).map(row).join('')}
+  let ros='';if(!abierto(selSlot))ros='<li class="muted">Este horario está cerrado. El dueño puede abrirlo en «Horarios».</li>';else if(!L.length)ros='<li class="muted">Nadie reservó este horario todavía.</li>';else if(SEDE==='all'){ros=SEDES.map(sd=>{const Ls=L.filter(r=>(r.sede||'iz')===sd.id);return Ls.length?`<li class="g">${sd.n} · ${Ls.length}</li>`+Ls.map(row).join(''):''}).join('')}else{const gp=grp(dPan,selSlot).G;ros='';[0,1].forEach(i=>{if(gp[i].length||i===0&&!gp[1].length)ros+=`<li class="g">Grupo ${i?'B':'A'} · ${esc(nameT(asg[i]))}</li>`+gp[i].map(row).join('')})}
   $('#detalle').innerHTML=`<div class="dhead"><div><h2 class="h2s" style="margin:0">${SLOTS[selSlot]} · ${dp.l}</h2><p class="sub2">${!abierto(selSlot)?'Horario cerrado':x.n+' reservaron · '+(x.n>=cs?'lleno':'quedan '+(cs-x.n)+' cupos')}</p></div><div class="acts"><button class="btn btn--ghost btn--sm" data-allok type="button" ${x.pe?'':'disabled'}>Pasar lista: todos asistieron</button><button class="btn btn--ghost btn--sm" data-copy type="button" ${L.length?'':'disabled'}>Copiar lista</button></div></div>
    <ul class="roster">${ros}</ul>`;
   const pocas=[],ll=[],bj=[];SLOTS.forEach((t,s)=>{const n=E[s].n;if(!abierto(s))return;lista(dPan,s).forEach(r=>{const c=C(r.cid);if(c.clases<=1)pocas.push({c,t})});if(n/capOf(s)>=.8)ll.push({t,n,s});else if(n/capOf(s)<=.3)bj.push({t,n,s})});
@@ -1250,7 +1267,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t
   if(t.hasAttribute('data-go')){e.preventDefault();const el=$(t.getAttribute('href'));el&&el.scrollIntoView({behavior:'smooth'});return}
     if(d.cd){dCli=d.cd;selC=null;return renderAll()}
   if(d.slp!==undefined){selC=selC===+d.slp?null:+d.slp;return renderAll()}
-  if(d.res!==undefined){selC=null;if(reservar(cur,dCli,+d.res))toast('¡Reservado! Tu entrenador ya sabe que vienes.');else renderAll();return}
+  if(d.cg!==undefined){selG=d.cg==='auto'?'auto':+d.cg;return renderAll()}
+  if(d.res!==undefined){const gg=selG==='auto'?undefined:selG;selC=null;selG=null;if(reservar(cur,dCli,+d.res,gg))toast('¡Reservado! Tu entrenador ya sabe que vienes.');else renderAll();return}
   if(d.cancel)return cancelar(+d.cancel);
   if(d.role){role=d.role;return renderAll()}
   if(d.scancoach!==undefined)return openScan('coach');
